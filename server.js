@@ -16,9 +16,6 @@ try {
   }
 } catch(e) { console.log('Supabase skipped'); }
 const BUCKET = 'videos';
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
 app.get('/api/health', (req, res) => {
   res.json({app: "ClikLook Server", status: "يعمل", maxUpload: "2GB"});
 });
@@ -44,6 +41,9 @@ app.post('/api/upload', upload.single('file'), async (req, res) => {
     const { data } = supabase.storage.from(BUCKET).getPublicUrl(fileName);
     res.json({ok: true, url: data.publicUrl});
   } catch(e) { res.json({ok: false, error: e.message}); }
+});
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 app.listen(PORT, '0.0.0.0', () => {
   console.log('ClikLook running on ' + PORT);
