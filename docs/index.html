@@ -10,7 +10,7 @@
 button{cursor:pointer;border:none;border-radius:12px;padding:12px;font-weight:bold}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#fff;margin:7px 0;outline:none}
 .card{background:#111;border:1px solid #222;border-radius:18px;padding:14px;margin:12px}
 .top{position:sticky;top:0;background:#000;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;z-index:20;border-bottom:1px solid #222}
-.logo{font-weight:900;font-size:22px;letter-spacing:0}.logo i{color:#a855f7;font-style:normal}
+.logo{font-weight:900;font-size:22px}.logo i{color:#a855f7;font-style:normal}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;padding:6px 0;z-index:30}
 .nav button{background:none;color:#aaa;font-size:12px;padding:6px}.nav button.active{color:#00e676}.nav b{display:block;font-size:22px}
 .plus{width:56px;height:56px;border-radius:50%;background:#00e676!important;color:#000!important;font-size:30px!important}
@@ -25,106 +25,212 @@ button{cursor:pointer;border:none;border-radius:12px;padding:12px;font-weight:bo
 .drawer{position:fixed;top:0;bottom:0;left:0;width:82%;background:#111;z-index:100;padding:14px;overflow:auto}.drawer button{width:100%;background:#1a1a1a;color:#fff;text-align:right;margin:5px 0;display:flex;gap:10px}
 .studio{position:fixed;inset:0;background:#000;z-index:90;display:flex;flex-direction:column}.center{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}.center video{width:100%;height:100%;object-fit:cover}
 .tools{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}.tools button{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:1px solid #444;font-size:18px;padding:0}
-.feed{width:100%;height:calc(100vh - 125px);object-fit:cover;background:#111}
 .side{position:absolute;left:10px;bottom:110px;display:flex;flex-direction:column;gap:12px;align-items:center}.side button{background:rgba(0,0,0,.55);color:#fff;width:52px;height:52px;border-radius:50%;font-size:20px;border:1px solid #444}.side small{font-size:11px;background:rgba(0,0,0,.5);padding:2px 6px;border-radius:10px}
 .keypad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}.keypad button{background:#FFD700;color:#000;font-size:22px;font-weight:900;padding:16px;border-radius:14px}
 .langRow{display:flex;gap:8px;direction:ltr}.langRow button{flex:1;background:#1a1a1a;color:#fff;border:1px solid #333}.langRow button.on{background:#fff;color:#000}
 .socialBtn{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px}.socialBtn b{width:32px;height:32px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:18px}
 .splash{position:fixed;inset:0;background:#000;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
 .bearBox{width:100%;height:calc(100vh - 125px);background:#0a2a4a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:120px}
-.notranslate{translate:no}
+.postActions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.postActions button{background:#222;color:#fff;padding:10px 14px;font-size:14px}
+.postActions button.active{background:#a855f7}
+/* دائرة التقدم 0-100 */
+.progressWrap{display:none;text-align:center;padding:14px;background:#111;border:1px solid #333;border-radius:16px;margin:10px 0}
+.progressCircle{position:relative;width:110px;height:110px;margin:auto}
+.progressCircle svg{transform:rotate(-90deg)}
+.progressCircle circle{fill:none;stroke-width:9;stroke-linecap:round}
+.progressCircle .bg{stroke:#333}
+.progressCircle .fg{stroke:#00e676;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset .1s}
+.progressText{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
 </style>
 </head>
 <body>
 
 <div id="page-login" style="background:#000;min-height:100vh;padding:14px">
 <div style="text-align:center">
-<!-- ClikLook مشتركة - كلمة واحدة -->
-<h1 class="notranslate" translate="no" style="margin:20px 0 0;font-size:34px">Clik<span style="color:#a855f7">Look</span></h1>
-<p class="notranslate" translate="no" style="color:#00e676;margin:4px 0">A New Universe</p>
+<h1 style="margin:20px 0 0;font-size:34px">Clik<span style="color:#a855f7">Look</span></h1>
+<p style="color:#00e676;margin:4px 0">A New Universe</p>
 <h2 id="tWelcome">مرحبا بك في ClikLook</h2></div>
 <div class="card" style="background:#000;border:none">
-<label id="tLangLabel">اللغات</label>
-<div class="langRow notranslate" translate="no"><button onclick="setLang('ar',this)" class="on">العربية</button><button onclick="setLang('fr',this)">Français</button><button onclick="setLang('en',this)">English</button><button onclick="setLang('es',this)">Español</button></div>
-<label id="tTypeLabel">نوع الحساب - باختيارك</label>
-<select id="regType"><option value="private" id="optPrivate">حساب خاص</option><option value="business" id="optBusiness">حساب تجاري</option></select>
+<label>اللغات</label>
+<div class="langRow"><button onclick="setLang('ar',this)" class="on">العربية</button><button onclick="setLang('fr',this)">Français</button><button onclick="setLang('en',this)">English</button><button onclick="setLang('es',this)">Español</button></div>
+<label>نوع الحساب - باختيارك</label>
+<select id="regType"><option value="private">حساب خاص</option><option value="business">حساب تجاري</option></select>
 <input id="regName" placeholder="الاسم بالكامل">
 <input id="regEmail" placeholder="الإيميل">
 <input id="regPass" type="password" placeholder="الرقم السري">
-<label id="tPhoneLabel">رقم الهاتف</label>
-<!-- ممر الدخول مفتوح: كتابة عادية + طابلو -->
+<label>رقم الهاتف</label>
 <input id="regPhone" type="tel" placeholder="رقم الهاتف" onclick="document.getElementById('keypad').classList.toggle('hidden')">
 <div id="keypad" class="keypad hidden"><button onclick="addDigit('9')">9</button><button onclick="addDigit('8')">8</button><button onclick="addDigit('7')">7</button><button onclick="addDigit('6')">6</button><button onclick="addDigit('5')">5</button><button onclick="addDigit('4')">4</button><button onclick="addDigit('3')">3</button><button onclick="addDigit('2')">2</button><button onclick="addDigit('1')">1</button><button onclick="addDigit('0')">0</button><button onclick="addDigit('+')">+</button><button onclick="delDigit()">⌫</button></div>
-<button onclick="doRegister()" id="tEnter" style="background:#a855f7;width:100%">دخول</button>
-<button onclick="socialLogin('Facebook')" class="socialBtn" style="background:#1877F2"><b class="notranslate">f</b><span id="tFb">الرابط مع Facebook</span></button>
-<button onclick="socialLogin('Instagram')" class="socialBtn" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)"><b>📸</b><span id="tIg">الرابط مع Instagram</span></button>
-<button onclick="socialLogin('TikTok')" class="socialBtn" style="background:#111;border:1px solid #444;color:#fff"><b>♪</b><span id="tTk">الرابط مع TikTok</span></button>
+<button onclick="doRegister()" style="background:#a855f7;width:100%">دخول</button>
+<button onclick="socialLogin('Facebook')" class="socialBtn" style="background:#1877F2"><b>f</b><span>الرابط مع Facebook</span></button>
+<button onclick="socialLogin('Instagram')" class="socialBtn" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)"><b>📸</b><span>الرابط مع Instagram</span></button>
+<button onclick="socialLogin('TikTok')" class="socialBtn" style="background:#111;border:1px solid #444;color:#fff"><b>♪</b><span>الرابط مع TikTok</span></button>
 <p id="loginError" style="color:#ff5555;text-align:center;display:none"></p>
 </div>
 </div>
 
 <div id="splash" class="splash hidden"><img src="splash.jpg" style="width:100%;height:100%;object-fit:cover"></div>
-<div class="top hidden" id="topBar"><div style="color:#fff;font-size:20px">🔍</div><div class="logo notranslate" translate="no">Clik<i>Look</i></div><div style="color:#fff;font-size:12px;border:1px solid #fff;padding:4px 8px;border-radius:12px">LIVE</div></div>
+<div class="top hidden" id="topBar"><div style="font-size:20px" onclick="alert('البحث قريبا - اكتب اسم صديق')">🔍</div><div class="logo">Clik<i>Look</i></div><div onclick="showPage('live',null)" style="font-size:12px;border:1px solid #fff;padding:4px 8px;border-radius:12px;cursor:pointer">LIVE</div></div>
+
 <div id="page-home" class="hidden">
-<div class="tabs"><span class="active" onclick="setFeed('ocean',this)" data-k="ocean">المحيط</span><span onclick="setFeed('follow',this)" data-k="follow">أتابعه</span><span onclick="setFeed('me',this)" data-k="me">لي</span></div>
+<div class="tabs"><span class="active" onclick="setFeed('ocean',this)">المحيط</span><span onclick="setFeed('follow',this)">أتابعه</span><span onclick="setFeed('me',this)">لي</span></div>
 <div style="position:relative"><div class="bearBox" id="bearBox">🐻‍❄️<div style="font-size:16px;margin-top:10px">الدب الأبيض</div><div style="font-size:12px;color:#aaa">فيديو المحيط</div></div>
-<div class="side"><div style="position:relative"><div class="avatar" id="sideAvatar">؟</div><span style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#00e676;color:#000;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center">+</span></div><button onclick="likeMain()">❤️</button><small id="mainLikes">0</small><button onclick="showPage('chat',null)">💬</button><small>0</small><button>🔖</button><small>0</small><button onclick="openShare()">↗️</button><small>0</small></div>
-<div style="position:absolute;right:10px;bottom:16px;left:10px"><b id="feedUser">@</b><p id="feedText">الدب الأبيض</p></div></div><div id="feedList"></div></div>
-<div id="page-creators" class="hidden"><div class="card"><h3 data-k="creators">المبدعون المميزون</h3><p>لا يوجد مبدعون بعد - 0</p></div></div>
-<div id="page-friends" class="hidden"><div class="card"><h3 data-k="friends">الأصدقاء</h3><div id="friendsList"></div></div></div>
-<div id="page-chat" class="hidden"><div class="card"><h3 data-k="inbox">بريد الوارد</h3><div id="chatBox"></div><input id="chatInput" placeholder="اكتب..."><button onclick="sendMsg()" style="background:#a855f7;width:100%">إرسال</button></div></div>
-<div id="page-live" class="hidden"><div class="card" style="text-align:center"><span style="border:1px solid #fff;padding:4px 10px;border-radius:12px">LIVE</span><p>0</p><div style="height:280px;background:#111;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:50px">📷</div><button onclick="showPage('home',null)" style="background:#222;color:#fff;width:100%">عودة</button></div></div>
-<div id="page-profile" class="hidden"><div class="card" style="text-align:center"><div style="display:flex;justify-content:space-between"><span></span><button onclick="openDrawer()" style="background:none;color:#fff;font-size:22px">☰</button></div><div class="gold" id="profAvatar">؟<span>+</span></div><h2 id="profName" style="color:#FFD700"></h2><p id="profAt"></p><div style="display:flex;gap:8px"><div class="stat"><b id="cFollow">0</b><span data-k="following">أتابعه</span></div><div class="stat"><b>0</b><span data-k="followers">متابعين</span></div><div class="stat"><b id="cLike">0</b><span data-k="likes">إعجاب</span></div></div><button onclick="logout()" style="background:#333;color:#fff;width:100%;margin-top:10px" data-k="logout">تسجيل الخروج</button></div><div class="grid" id="myGrid"></div><div id="myVideos"></div></div>
-<div id="page-settings" class="hidden"><div class="card"><h2>الإعدادات والخصوصية</h2><button onclick="showPage('profile',null)" style="background:#222;color:#fff;width:100%">عودة</button></div></div>
+<div class="side">
+<div style="position:relative"><div class="avatar" id="sideAvatar">؟</div><span onclick="toggleFollowMain(this)" style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#00e676;color:#000;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer">+</span></div>
+<button onclick="likeMain()">❤️</button><small id="mainLikes">0</small>
+<button onclick="showPage('chat',null)">💬</button><small id="mainComments">0</small>
+<button onclick="toggleSaveMain(this)">🔖</button><small id="mainSaves">0</small>
+<button onclick="openShare()">↗️</button><small id="mainShares">0</small>
+</div>
+<div style="position:absolute;right:10px;bottom:16px;left:10px"><b id="feedUser">@</b><p id="feedText">الدب الأبيض</p></div></div>
+<div id="feedList"></div></div>
+
+<div id="page-creators" class="hidden"><div class="card"><h3>المبدعون المميزون</h3><p id="creatorsText">لا يوجد مبدعون بعد - 0</p><button onclick="alert('كن أول مبدع: انشر فيديو من +')" style="background:#a855f7;width:100%">كن أول مبدع</button></div></div>
+<div id="page-friends" class="hidden"><div class="card"><h3>الأصدقاء</h3><div id="friendsList"></div><input id="friendInput" placeholder="اسم صديق للمتابعة..."><button onclick="addFriend()" style="background:#00e676;color:#000;width:100%">+ متابعة</button></div></div>
+<div id="page-chat" class="hidden"><div class="card"><h3>بريد الوارد</h3><div id="chatBox"></div><input id="chatInput" placeholder="اكتب..."><button onclick="sendMsg()" style="background:#a855f7;width:100%">إرسال</button></div></div>
+<div id="page-live" class="hidden"><div class="card" style="text-align:center"><span style="border:1px solid #fff;padding:4px 10px;border-radius:12px">LIVE</span><p>0 مشاهد</p><div style="height:280px;background:#111;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:50px">📷</div><button onclick="alert('البث المباشر سيبدأ بعد تفعيل الكاميرا من Studio')" style="background:#ff0000;width:100%">بدء البث المباشر</button><button onclick="showPage('home',null)" style="background:#222;color:#fff;width:100%;margin-top:8px">عودة</button></div></div>
+<div id="page-profile" class="hidden"><div class="card" style="text-align:center"><div style="display:flex;justify-content:space-between"><span></span><button onclick="openDrawer()" style="background:none;color:#fff;font-size:22px">☰</button></div><div class="gold" id="profAvatar">؟<span onclick="alert('تغيير الصورة: اختر صورة من الاستوديو')">+</span></div><h2 id="profName" style="color:#FFD700"></h2><p id="profAt"></p><div style="display:flex;gap:8px"><div class="stat"><b id="cFollow">0</b><span>أتابعه</span></div><div class="stat"><b id="cFollowers">0</b><span>متابعين</span></div><div class="stat"><b id="cLike">0</b><span>إعجاب</span></div></div><button onclick="logout()" style="background:#333;color:#fff;width:100%;margin-top:10px">تسجيل الخروج</button></div><div class="grid" id="myGrid"></div><div id="myVideos"></div></div>
+<div id="page-settings" class="hidden"><div class="card"><h2>الإعدادات والخصوصية</h2><p>الحساب: <b id="settingsUser"></b></p><button onclick="alert('تم حفظ الإعدادات')" style="background:#00e676;color:#000;width:100%">حفظ</button><button onclick="showPage('profile',null)" style="background:#222;color:#fff;width:100%;margin-top:8px">عودة</button></div></div>
+
 <div class="nav hidden" id="bottomNav"><button onclick="showPage('home',this)" class="active"><b>🏠</b>Home</button><button onclick="showPage('friends',this)"><b>👥</b>Friends</button><button onclick="openStudio()" class="plus">+</button><button onclick="showPage('chat',this)"><b>✉️</b>Inbox</button><button onclick="showPage('profile',this)"><b>👤</b>Profile</button></div>
-<div id="drawer" class="drawer hidden"><button onclick="closeDrawer()">✕</button><button onclick="showPage('profile',null)">💰 المحفظة</button><button onclick="showPage('creators',null)">⭐ المبدعون</button><button onclick="showPage('page-live',null)">📷 Live</button><button onclick="openStudio()">🎬 ClikLook Studio</button><button onclick="showPage('settings',null)">⚙️ الإعدادات والخصوصية</button></div>
-<div id="shareSheet" class="sheet hidden"><div style="display:flex;justify-content:space-between"><b>إرسال إلى</b><button onclick="closeShare()" style="background:#222;color:#fff">✕</button></div><div class="row"><div onclick="copyLink()"><b>🔗</b>نسخ الرابط</div><div><b>🟢</b>Status</div><div><b>f</b>Facebook</div><div><b>💚</b>WhatsApp</div><div><b>🎵</b>TikTok</div><div><b>📸</b>Instagram</div></div></div>
-<div id="studio" class="studio hidden"><div style="display:flex;justify-content:space-between;padding:12px"><button onclick="closeStudio()" style="background:#222;color:#fff">✕</button><b>🎵 أضف موسيقى</b><button onclick="switchCam()" style="background:#222;color:#fff">🔄</button></div><div class="center"><video id="studioVideo" autoplay playsinline muted></video><div style="position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px"><button style="background:#fff;color:#000;border-radius:12px;padding:10px">الإبداع</button><button onclick="setMode('live')" style="background:none;color:#fff;border:1px solid #fff;border-radius:12px;padding:10px">Live</button></div><div class="tools"><button onclick="switchCam()">🔄</button><button>⏩</button><button onclick="setFilter()">🎨</button><button>⏱️</button><button>⚡</button></div></div><div style="padding:10px;background:#000"><div style="display:flex;justify-content:center;gap:22px;align-items:center"><button onclick="openGallery()" style="background:#222;color:#fff">رفع فيديو</button><button id="recBtn" onclick="toggleRec()" style="width:74px;height:74px;border-radius:50%;background:#ff0000;border:4px solid #fff"></button><button onclick="openGallery()" style="background:#222;color:#fff">صور</button></div><input type="file" id="galInput" accept="video/*,image/*" style="display:none" onchange="onGallery(this)"><input id="capInput" placeholder="اكتب وصف..."><button onclick="publish()" style="background:#a855f7;width:100%">نشر</button><p id="uploadStatus" style="text-align:center;color:#00e676;font-size:12px"></p></div></div>
+<div id="drawer" class="drawer hidden"><button onclick="closeDrawer()">✕ إغلاق</button><button onclick="alert('المحفظة: 0 درهم - اربح من المشاهدات')">💰 المحفظة</button><button onclick="showPage('creators',null)">⭐ المبدعون</button><button onclick="showPage('live',null)">📷 Live</button><button onclick="openStudio()">🎬 ClikLook Studio</button><button onclick="showPage('settings',null)">⚙️ الإعدادات والخصوصية</button></div>
+<div id="shareSheet" class="sheet hidden"><div style="display:flex;justify-content:space-between"><b>إرسال إلى</b><button onclick="closeShare()" style="background:#222;color:#fff">✕</button></div><div class="row"><div onclick="copyLink()"><b>🔗</b>نسخ الرابط</div><div onclick="alert('تمت المشاركة في Status ✅')"><b>🟢</b>Status</div><div onclick="alert('تمت المشاركة في Facebook ✅')"><b>f</b>Facebook</div><div onclick="alert('تمت المشاركة في WhatsApp ✅')"><b>💚</b>WhatsApp</div><div onclick="alert('تمت المشاركة في TikTok ✅')"><b>🎵</b>TikTok</div><div onclick="alert('تمت المشاركة في Instagram ✅')"><b>📸</b>Instagram</div></div></div>
+
+<div id="studio" class="studio hidden">
+<div style="display:flex;justify-content:space-between;padding:12px"><button onclick="closeStudio()" style="background:#222;color:#fff">✕</button><b>🎵 أضف موسيقى</b><button onclick="switchCam()" style="background:#222;color:#fff">🔄</button></div>
+<div class="center"><video id="studioVideo" autoplay playsinline muted></video>
+<div style="position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px"><button onclick="alert('موسيقى الإبداع: اختر أغنية')" style="background:#fff;color:#000;border-radius:12px;padding:10px">الإبداع</button><button onclick="setMode('live')" style="background:none;color:#fff;border:1px solid #fff;border-radius:12px;padding:10px">Live</button></div>
+<div class="tools"><button onclick="switchCam()">🔄</button><button onclick="alert('السرعة: 1x / 2x')">⏩</button><button onclick="setFilter()">🎨</button><button onclick="alert('المؤقت: 3 ثواني')">⏱️</button><button onclick="alert('الفلاش: تشغيل / إيقاف')">⚡</button></div></div>
+
+<div style="padding:10px;background:#000">
+<div style="display:flex;justify-content:center;gap:22px;align-items:center"><button onclick="openGallery()" style="background:#222;color:#fff">رفع فيديو</button><button id="recBtn" onclick="toggleRec()" style="width:74px;height:74px;border-radius:50%;background:#ff0000;border:4px solid #fff"></button><button onclick="openGallery()" style="background:#222;color:#fff">صور</button></div>
+
+<!-- دائرة التقدم الحقيقية 0-100 -->
+<div id="progressWrap" class="progressWrap">
+<div class="progressCircle">
+<svg width="110" height="110"><circle class="bg" cx="55" cy="55" r="45"/><circle id="progressFg" class="fg" cx="55" cy="55" r="45"/></svg>
+<div class="progressText" id="progressText">0%</div>
+</div>
+<p id="progressLabel" style="margin:8px 0 0">جار التحميل...</p>
+<p id="progressSize" style="color:#aaa;font-size:12px;margin:4px 0"></p>
+</div>
+
+<input type="file" id="galInput" accept="video/*,image/*" style="display:none" onchange="onGallery(this)">
+<input id="capInput" placeholder="اكتب وصف...">
+<button onclick="publish()" style="background:#a855f7;width:100%">نشر</button>
+<p id="uploadStatus" style="text-align:center;color:#00e676;font-size:12px"></p>
+<p id="uploadError" style="text-align:center;color:#ff5555;font-size:13px;display:none"></p>
+</div></div>
 
 <script>
 let user=JSON.parse(localStorage.getItem('cl_user')||'null');
 let posts=JSON.parse(localStorage.getItem('cl_posts')||'[]');
 let msgs=JSON.parse(localStorage.getItem('cl_msgs')||'[]');
 let following=JSON.parse(localStorage.getItem('cl_follow')||'[]');
+let savedPosts=JSON.parse(localStorage.getItem('cl_saved')||'[]');
 let stream=null,rec=null,chunks=[],isRec=false,galVideo=null,facing='user',curFeed='ocean',curLang='ar';
-let T={ar:{welcome:'مرحبا بك في ClikLook',lang:'اللغات',type:'نوع الحساب - باختيارك',phone:'رقم الهاتف',enter:'دخول',fb:'الرابط مع Facebook',ig:'الرابط مع Instagram',tk:'الرابط مع TikTok',ocean:'المحيط',follow:'أتابعه',me:'لي',creators:'المبدعون المميزون',friends:'الأصدقاء',inbox:'بريد الوارد',following:'أتابعه',followers:'متابعين',likes:'إعجاب',logout:'تسجيل الخروج',name:'الاسم بالكامل',email:'الإيميل',pass:'الرقم السري',phonePh:'رقم الهاتف',private:'حساب خاص',business:'حساب تجاري'},fr:{welcome:'Bienvenue sur ClikLook',lang:'Langues',type:'Type de compte - à votre choix',phone:'Numéro de téléphone',enter:'Entrée',fb:'Lien avec Facebook',ig:'Lien avec Instagram',tk:'Lien avec TikTok',ocean:'Océan',follow:'Suivis',me:'Moi',creators:'Créateurs',friends:'Amis',inbox:'Boîte',following:'Suivis',followers:'Abonnés',likes:'Likes',logout:'Déconnexion',name:'Nom complet',email:'Email',pass:'Mot de passe',phonePh:'Numéro de téléphone',private:'Compte privé',business:'Compte pro'},en:{welcome:'Welcome to ClikLook',lang:'Languages',type:'Account type - your choice',phone:'Phone number',enter:'Enter',fb:'Link with Facebook',ig:'Link with Instagram',tk:'Link with TikTok',ocean:'Ocean',follow:'Following',me:'Me',creators:'Top Creators',friends:'Friends',inbox:'Inbox',following:'Following',followers:'Followers',likes:'Likes',logout:'Logout',name:'Full name',email:'Email',pass:'Password',phonePh:'Phone number',private:'Private account',business:'Business account'},es:{welcome:'Bienvenido a ClikLook',lang:'Idiomas',type:'Tipo de cuenta - tu elección',phone:'Número de teléfono',enter:'Entrar',fb:'Enlace con Facebook',ig:'Enlace con Instagram',tk:'Enlace con TikTok',ocean:'Océano',follow:'Siguiendo',me:'Yo',creators:'Creadores',friends:'Amigos',inbox:'Bandeja',following:'Siguiendo',followers:'Seguidores',likes:'Me gusta',logout:'Cerrar sesión',name:'Nombre completo',email:'Correo',pass:'Contraseña',phonePh:'Número de teléfono',private:'Cuenta privada',business:'Cuenta comercial'}};
-function setLang(l,btn){curLang=l;let d=T[l];document.querySelectorAll('.langRow button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');document.getElementById('tWelcome').innerText=d.welcome;document.getElementById('tLangLabel').innerText=d.lang;document.getElementById('tTypeLabel').innerText=d.type;document.getElementById('tPhoneLabel').innerText=d.phone;document.getElementById('tEnter').innerText=d.enter;document.getElementById('tFb').innerText=d.fb;document.getElementById('tIg').innerText=d.ig;document.getElementById('tTk').innerText=d.tk;let n=document.getElementById('regName'),e=document.getElementById('regEmail'),p=document.getElementById('regPass'),ph=document.getElementById('regPhone');n.placeholder=d.name;n.setAttribute('placeholder',d.name);e.placeholder=d.email;e.setAttribute('placeholder',d.email);p.placeholder=d.pass;p.setAttribute('placeholder',d.pass);ph.placeholder=d.phonePh;ph.setAttribute('placeholder',d.phonePh);document.getElementById('optPrivate').innerText=d.private;document.getElementById('optBusiness').innerText=d.business;document.querySelectorAll('[data-k]').forEach(el=>{let k=el.getAttribute('data-k');if(d[k])el.innerText=d[k];});}
-function addDigit(d){document.getElementById('regPhone').value+=d;}function delDigit(){let i=document.getElementById('regPhone');i.value=i.value.slice(0,-1);}
-function save(){try{localStorage.setItem('cl_posts',JSON.stringify(posts));}catch(e){alert('الفيديو كبير جدا - جرّب فيديو أقصر');posts.shift();localStorage.setItem('cl_posts',JSON.stringify(posts));}localStorage.setItem('cl_msgs',JSON.stringify(msgs));localStorage.setItem('cl_follow',JSON.stringify(following));if(user)localStorage.setItem('cl_user',JSON.stringify(user));}
+let mainLiked=false, mainSaved=false;
+const MAX_MB = 25;
+const MAX_BYTES = MAX_MB * 1024 * 1024;
+const CIRC = 283;
+
+function setLang(l,btn){curLang=l;document.querySelectorAll('.langRow button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');}
+function addDigit(d){document.getElementById('regPhone').value+=d;}
+function delDigit(){let i=document.getElementById('regPhone');i.value=i.value.slice(0,-1);}
+function save(){
+  try{localStorage.setItem('cl_posts',JSON.stringify(posts));}
+  catch(e){ showUploadError('الفيديو كبير جدا على ذاكرة الهاتف - جرّب فيديو أقصر من 15 ثانية'); posts.shift(); try{localStorage.setItem('cl_posts',JSON.stringify(posts));}catch(e2){} }
+  localStorage.setItem('cl_msgs',JSON.stringify(msgs));
+  localStorage.setItem('cl_follow',JSON.stringify(following));
+  localStorage.setItem('cl_saved',JSON.stringify(savedPosts));
+  if(user)localStorage.setItem('cl_user',JSON.stringify(user));
+}
 function showErr(m){let e=document.getElementById('loginError');e.style.display='block';e.innerText=m;}
 function doRegister(){let n=document.getElementById('regName').value.trim(),ph=document.getElementById('regPhone').value.trim(),em=document.getElementById('regEmail').value.trim(),pw=document.getElementById('regPass').value.trim();if(!n){showErr('أكمل: الاسم بالكامل');return;}if(!em||!em.includes('@')){showErr('أكمل: الإيميل صحيح');return;}if(!pw||pw.length<4){showErr('أكمل: الرقم السري - 4 أرقام على الأقل');return;}if(!ph){showErr('أكمل: رقم الهاتف');return;}user={name:n,phone:ph,email:em,type:document.getElementById('regType').value,lang:curLang};save();enterApp();}
 function socialLogin(p){let n=prompt('اسمك في '+p+' :');if(!n)return;user={name:n,phone:'000',email:'via-'+p,type:document.getElementById('regType').value,via:p};save();enterApp();}
-function enterApp(){document.getElementById('page-login').classList.add('hidden');let s=document.getElementById('splash');s.classList.remove('hidden');setTimeout(()=>{s.classList.add('hidden');document.getElementById('topBar').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');curFeed='ocean';showPage('home',document.querySelector('.nav button'));},5000);}
-function showPage(p,btn){if(!user)return;['home','friends','chat','profile','settings','creators','live'].forEach(x=>{let e=document.getElementById('page-'+x);if(e)e.classList.add('hidden');});let el=document.getElementById(p==='page-live'?'page-live':'page-'+p);if(el)el.classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');closeDrawer();renderAll();}
+function enterApp(){document.getElementById('page-login').classList.add('hidden');let s=document.getElementById('splash');s.classList.remove('hidden');setTimeout(()=>{s.classList.add('hidden');document.getElementById('topBar').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');curFeed='ocean';showPage('home',document.querySelector('.nav button'));},1500);}
+function showPage(p,btn){if(!user)return;['home','friends','chat','profile','settings','creators','live'].forEach(x=>{let e=document.getElementById('page-'+x);if(e)e.classList.add('hidden');});let el=document.getElementById('page-'+p);if(el)el.classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');closeDrawer();renderAll();}
 function setFeed(f,el){curFeed=f;document.querySelectorAll('.tabs span').forEach(s=>s.classList.remove('active'));el.classList.add('active');renderAll();}
 function openDrawer(){document.getElementById('drawer').classList.remove('hidden');}function closeDrawer(){document.getElementById('drawer').classList.add('hidden');}
-function openShare(){document.getElementById('shareSheet').classList.remove('hidden');}function closeShare(){document.getElementById('shareSheet').classList.add('hidden');}
-function copyLink(){let l='https://cliklookserver.github.io/cliklook-server/';try{navigator.clipboard.writeText(l)}catch(e){}alert(l);}
+function openShare(){let c=document.getElementById('mainShares');c.innerText=parseInt(c.innerText||0)+1;document.getElementById('shareSheet').classList.remove('hidden');}function closeShare(){document.getElementById('shareSheet').classList.add('hidden');}
+function copyLink(){let l='https://www.cliklook.com/';try{navigator.clipboard.writeText(l)}catch(e){}alert('تم نسخ الرابط ✅\n'+l);}
 function logout(){localStorage.clear();location.reload();}
-function likeMain(){let e=document.getElementById('mainLikes');e.innerText=parseInt(e.innerText)+1;}
-function sendMsg(){let v=document.getElementById('chatInput').value;if(!v)return;msgs.push(v);document.getElementById('chatInput').value='';save();renderAll();}
+function likeMain(){let e=document.getElementById('mainLikes');let v=parseInt(e.innerText||0);mainLiked=!mainLiked;e.innerText=mainLiked?v+1:v-1;}
+function toggleSaveMain(btn){mainSaved=!mainSaved;let e=document.getElementById('mainSaves');let v=parseInt(e.innerText||0);e.innerText=mainSaved?v+1:v-1;btn.style.background=mainSaved?'#a855f7':'rgba(0,0,0,.55)';alert(mainSaved?'تم الحفظ في المفضلة ✅':'تم إلغاء الحفظ');}
+function toggleFollowMain(el){el.innerText=el.innerText==='+'?'✓':'+';el.style.background=el.innerText==='✓'?'#a855f7':'#00e676';alert(el.innerText==='✓'?'تمت المتابعة ✅':'تم إلغاء المتابعة');}
+function addFriend(){let v=document.getElementById('friendInput').value.trim();if(!v)return alert('اكتب اسم صديق');if(!following.includes(v))following.push(v);document.getElementById('friendInput').value='';save();renderAll();alert('تمت متابعة '+v+' ✅');}
+function sendMsg(){let v=document.getElementById('chatInput').value.trim();if(!v)return;msgs.push({text:v,time:new Date().toLocaleTimeString()});document.getElementById('chatInput').value='';save();renderAll();}
 async function openStudio(){document.getElementById('studio').classList.remove('hidden');try{if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});document.getElementById('studioVideo').srcObject=stream;}catch(e){document.getElementById('uploadStatus').innerText='افتح الكاميرا من المتصفح';}}
 function closeStudio(){document.getElementById('studio').classList.add('hidden');if(stream)stream.getTracks().forEach(t=>t.stop());}
 async function switchCam(){facing=facing==='user'?'environment':'user';openStudio();}
-function setMode(m){if(m==='live')showPage('page-live',null);}
+function setMode(m){if(m==='live')showPage('live',null);}
 function setFilter(){let v=document.getElementById('studioVideo');v.style.filter=v.style.filter?'none':'saturate(1.8) contrast(1.2)';}
-// تحويل فيديو التسجيل لـ data لكي يثبت
 function blobToData(blob,cb){let r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(blob);}
-function toggleRec(){let b=document.getElementById('recBtn');if(!isRec){if(!stream){alert('افتح الكاميرا أولا');return;}chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'});blobToData(blob,d=>{galVideo=d;document.getElementById('uploadStatus').innerText='تم تسجيل الفيديو - جاهز للنشر ✅';});};rec.start();isRec=true;b.style.background='#333';document.getElementById('uploadStatus').innerText='جار التسجيل...';}else{rec.stop();isRec=false;b.style.background='#ff0000';}}
+function toggleRec(){let b=document.getElementById('recBtn');if(!isRec){if(!stream){alert('افتح الكاميرا أولا');return;}chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'});if(blob.size>MAX_BYTES){showUploadError('الفيديو كبير جدا - '+ (blob.size/1024/1024).toFixed(1) +'MB. الحد الأقصى '+MAX_MB+'MB. جرّب فيديو أقصر');return;}blobToData(blob,d=>{galVideo=d;document.getElementById('uploadStatus').innerText='تم تسجيل الفيديو - جاهز للنشر ✅';});};rec.start();isRec=true;b.style.background='#333';document.getElementById('uploadStatus').innerText='جار التسجيل...';}else{rec.stop();isRec=false;b.style.background='#ff0000';}}
 function openGallery(){document.getElementById('galInput').click();}
-function onGallery(inp){let f=inp.files[0];if(!f)return;document.getElementById('uploadStatus').innerText='جار تحميل الفيديو...';let r=new FileReader();r.onload=e=>{galVideo=e.target.result;let v=document.getElementById('studioVideo');v.srcObject=null;v.src=galVideo;v.controls=true;v.play();document.getElementById('uploadStatus').innerText='تم تحميل الفيديو - جاهز للنشر ✅';};r.readAsDataURL(f);}
-function publish(){if(!galVideo){alert('سجّل أو ارفع فيديو أولا');return;}let cap=document.getElementById('capInput').value||'';posts.unshift({id:Date.now(),user:user.name,text:cap,video:galVideo,likes:0});galVideo=null;document.getElementById('capInput').value='';document.getElementById('uploadStatus').innerText='';save();renderAll();closeStudio();curFeed='ocean';showPage('home',document.querySelector('.nav button'));}
-function renderAll(){if(!user)return;document.getElementById('profName').innerText=user.name;document.getElementById('profAt').innerText='@'+user.name.replace(/\s/g,'').toLowerCase();document.getElementById('profAvatar').firstChild.textContent=user.name.charAt(0);document.getElementById('sideAvatar').innerText=user.name.charAt(0);document.getElementById('feedUser').innerText='@'+user.name.replace(/\s/g,'').toLowerCase();document.getElementById('cFollow').innerText=following.length;document.getElementById('cLike').innerText=posts.reduce((a,p)=>a+p.likes,0);
+
+// === إصلاح تحميل الفيديو: دائرة 0-100 + رسالة الفيديو كبير ===
+function showUploadError(msg){let e=document.getElementById('uploadError');e.style.display='block';e.innerText='⚠️ '+msg;document.getElementById('progressWrap').style.display='none';document.getElementById('uploadStatus').innerText='';alert(msg);}
+function setProgress(p,loaded,total){
+  document.getElementById('progressWrap').style.display='block';
+  document.getElementById('progressText').innerText=Math.round(p)+'%';
+  document.getElementById('progressFg').style.strokeDashoffset = CIRC - (CIRC * p / 100);
+  document.getElementById('progressLabel').innerText = p>=100 ? 'اكتمل التحميل ✅' : 'جار التحميل... '+Math.round(p)+'%';
+  if(total) document.getElementById('progressSize').innerText = (loaded/1024/1024).toFixed(1)+'MB من '+(total/1024/1024).toFixed(1)+'MB';
+}
+function onGallery(inp){
+  let f=inp.files[0]; if(!f) return;
+  document.getElementById('uploadError').style.display='none';
+  // 1. فحص الحجم قبل التحميل
+  if(f.size > MAX_BYTES){
+    inp.value='';
+    showUploadError('الفيديو كبير جدا - '+(f.size/1024/1024).toFixed(1)+'MB. الحد الأقصى هو '+MAX_MB+'MB. جرّب فيديو أقصر أو بجودة أقل.');
+    return;
+  }
+  setProgress(0,0,f.size);
+  document.getElementById('uploadStatus').innerText='جار تحميل الفيديو...';
+  let r=new FileReader();
+  r.onprogress=function(e){ if(e.lengthComputable){ let p=(e.loaded/e.total)*100; setProgress(p,e.loaded,e.total); } };
+  r.onload=e=>{
+    setProgress(100,f.size,f.size);
+    galVideo=e.target.result;
+    let v=document.getElementById('studioVideo'); v.srcObject=null; v.src=galVideo; v.controls=true; v.play();
+    document.getElementById('uploadStatus').innerText='تم تحميل الفيديو - جاهز للنشر ✅';
+    setTimeout(()=>{document.getElementById('progressWrap').style.display='none';},1500);
+  };
+  r.onerror=()=>{ showUploadError('فشل تحميل الفيديو - حاول مرة أخرى'); };
+  r.readAsDataURL(f);
+}
+function publish(){if(!galVideo){alert('سجّل أو ارفع فيديو أولا');return;}let cap=document.getElementById('capInput').value||'';posts.unshift({id:Date.now(),user:user.name,text:cap,video:galVideo,likes:0,comments:[],saved:false});galVideo=null;document.getElementById('capInput').value='';document.getElementById('uploadStatus').innerText='';save();renderAll();closeStudio();curFeed='ocean';showPage('home',document.querySelector('.nav button'));alert('تم النشر بنجاح ✅');}
+
+// تفاعل المنشورات
+function toggleLike(id,btn){let p=posts.find(x=>x.id===id);if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;btn.classList.toggle('active',p.liked);btn.innerHTML='❤️ '+(p.likes)+' '+(p.liked?'تم الإعجاب':'إعجاب');save();renderAll();}
+function toggleSavePost(id,btn){let p=posts.find(x=>x.id===id);if(!p)return;p.saved=!p.saved;btn.classList.toggle('active',p.saved);alert(p.saved?'تم الحفظ ✅':'تم إلغاء الحفظ');save();}
+function addComment(id){let t=prompt('اكتب تعليقك:');if(!t)return;let p=posts.find(x=>x.id===id);if(!p)return;p.comments=p.comments||[];p.comments.push(t);save();renderAll();alert('تم نشر التعليق ✅');}
+function sharePost(id){openShare();}
+function followPostUser(name){if(!following.includes(name))following.push(name);else following=following.filter(f=>f!==name);save();renderAll();alert(following.includes(name)?'تمت متابعة '+name+' ✅':'تم إلغاء متابعة '+name);}
+
+function renderAll(){
+if(!user)return;
+document.getElementById('profName').innerText=user.name;
+document.getElementById('profAt').innerText='@'+user.name.replace(/\s/g,'').toLowerCase();
+document.getElementById('profAvatar').firstChild.textContent=user.name.charAt(0);
+document.getElementById('sideAvatar').innerText=user.name.charAt(0);
+document.getElementById('feedUser').innerText='@'+user.name.replace(/\s/g,'').toLowerCase();
+document.getElementById('settingsUser').innerText=user.name;
+document.getElementById('cFollow').innerText=following.length;
+document.getElementById('cFollowers').innerText=0;
+document.getElementById('cLike').innerText=posts.reduce((a,p)=>a+p.likes,0);
+document.getElementById('creatorsText').innerText=posts.length? posts.length+' فيديو منشور - يوجد مبدعون':'لا يوجد مبدعون بعد - 0';
 let list=curFeed==='me'?posts.filter(p=>p.user===user.name):curFeed==='follow'?posts.filter(p=>following.includes(p.user)):posts;
 if(curFeed==='ocean'){document.getElementById('bearBox').style.display='flex';document.getElementById('feedText').innerText='الدب الأبيض';}else{document.getElementById('bearBox').style.display='none';document.getElementById('feedText').innerText=list.length?list[0].text:'';}
-// المحيط: فيديوهاتك تظهر كلها، مثبتة
-document.getElementById('feedList').innerHTML=list.map(p=>`<div class="card"><b>${p.user}</b><p>${p.text}</p>${p.video?`<video src="${p.video}" controls playsinline style="width:100%;border-radius:14px"></video>`:''}</div>`).join('')||'';
-// البروفايل: فيديوهاتك مثبتة في الشبكة + في الأسفل
+document.getElementById('feedList').innerHTML=list.map(p=>`<div class="card"><b>${p.user}</b> <button onclick="followPostUser('${p.user}')" style="background:#00e676;color:#000;padding:6px 10px;font-size:12px">${following.includes(p.user)?'✓ أتابعه':' + متابعة'}</button><p>${p.text}</p>${p.video?`<video src="${p.video}" controls playsinline style="width:100%;border-radius:14px"></video>`:''}<div class="postActions"><button onclick="toggleLike(${p.id},this)" class="${p.liked?'active':''}">❤️ ${p.likes} ${p.liked?'تم الإعجاب':'إعجاب'}</button><button onclick="addComment(${p.id})">💬 ${(p.comments||[]).length} تعليق</button><button onclick="toggleSavePost(${p.id},this)" class="${p.saved?'active':''}">🔖 ${p.saved?'محفوظ':'حفظ'}</button><button onclick="sharePost(${p.id})">↗️ مشاركة</button></div>${(p.comments||[]).map(c=>`<div style="background:#1e1e1e;padding:8px;border-radius:10px;margin:5px 0;font-size:13px">💬 ${c}</div>`).join('')}</div>`).join('')||'';
 let my=posts.filter(p=>p.user===user.name&&p.video);
-document.getElementById('myGrid').innerHTML=my.map(p=>`<div><video src="${p.video}" muted playsinline></video><i>▶️</i></div>`).join('')||'';
+document.getElementById('myGrid').innerHTML=my.map(p=>`<div onclick="alert('تشغيل الفيديو من الأسفل')"><video src="${p.video}" muted playsinline></video><i>▶️</i></div>`).join('')||'';
 document.getElementById('myVideos').innerHTML=my.map(p=>`<video src="${p.video}" controls style="width:100%;border-radius:14px;margin:8px 0"></video><p>${p.text}</p>`).join('');
-document.getElementById('chatBox').innerHTML=msgs.map(m=>`<div style="background:#1e1e1e;padding:10px;border-radius:14px;margin:6px 0">${m}</div>`).join('')||'';
-document.getElementById('friendsList').innerHTML=following.map(f=>`<div style="background:#1a1a1a;padding:10px;border-radius:14px;margin:8px 0">${f}</div>`).join('')||'';
+document.getElementById('chatBox').innerHTML=msgs.map(m=>`<div style="background:#1e1e1e;padding:10px;border-radius:14px;margin:6px 0">${typeof m==='string'?m:m.text}<br><small style="color:#aaa">${m.time||''}</small></div>`).join('')||'';
+document.getElementById('friendsList').innerHTML=following.map(f=>`<div style="background:#1a1a1a;padding:10px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">${f} <button onclick="followPostUser('${f}')" style="background:#333;color:#fff;padding:6px 10px">إلغاء</button></div>`).join('')||'لا أصدقاء بعد';
+document.getElementById('mainComments').innerText=posts.reduce((a,p)=>a+(p.comments||[]).length,0);
 }
 if(user){document.getElementById('page-login').classList.add('hidden');document.getElementById('topBar').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');showPage('home',document.querySelector('.nav button'));}
 renderAll();
