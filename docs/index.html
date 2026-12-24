@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
 <title>Clik Look</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#000;color:#fff;padding-bottom:72px}.hidden{display:none!important}
@@ -27,20 +28,24 @@ button{cursor:pointer;border:none;border-radius:12px;padding:12px;font-weight:bo
 .feed{width:100%;height:calc(100vh - 125px);object-fit:cover;background:#111}
 .side{position:absolute;left:10px;bottom:110px;display:flex;flex-direction:column;gap:12px;align-items:center}.side button{background:rgba(0,0,0,.55);color:#fff;width:52px;height:52px;border-radius:50%;font-size:20px;border:1px solid #444}.side small{font-size:11px;background:rgba(0,0,0,.5);padding:2px 6px;border-radius:10px}
 .keypad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}.keypad button{background:#FFD700;color:#000;font-size:22px;font-weight:900;padding:16px;border-radius:14px}
-.langRow{display:flex;gap:8px}.langRow button{flex:1;background:#1a1a1a;color:#fff;border:1px solid #333}.langRow button.on{background:#fff;color:#000}
+.langRow{display:flex;gap:8px;direction:ltr}.langRow button{flex:1;background:#1a1a1a;color:#fff;border:1px solid #333}.langRow button.on{background:#fff;color:#000}
 .socialBtn{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px}.socialBtn b{width:32px;height:32px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:18px}
 .splash{position:fixed;inset:0;background:#000;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
 .bearBox{width:100%;height:calc(100vh - 125px);background:#0a2a4a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:120px}
+.notranslate{translate:no}
 </style>
 </head>
 <body>
 
-<!-- 1. منصة التسجيل - خلفية سوداء - لا دخول بدون تسجيل -->
 <div id="page-login" style="background:#000;min-height:100vh;padding:14px">
-<div style="text-align:center"><div style="font-size:60px">👆</div><h1 style="margin:0">Clik <span style="color:#a855f7">Look</span></h1><p style="color:#00e676;margin:4px 0">A New Universe</p><h2 id="tWelcome">مرحبا بك في Clik Look</h2></div>
+<!-- تم حذف علامة اليد 👆 نهائيا -->
+<div style="text-align:center">
+<h1 class="notranslate" translate="no" style="margin:20px 0 0">Clik <span style="color:#a855f7">Look</span></h1>
+<p class="notranslate" translate="no" style="color:#00e676;margin:4px 0">A New Universe</p>
+<h2 id="tWelcome">مرحبا بك في Clik Look</h2></div>
 <div class="card" style="background:#000;border:none">
 <label id="tLangLabel">اللغات</label>
-<div class="langRow"><button onclick="setLang('ar',this)" class="on">العربية</button><button onclick="setLang('fr',this)">Français</button><button onclick="setLang('en',this)">English</button><button onclick="setLang('es',this)">Español</button></div>
+<div class="langRow notranslate" translate="no"><button onclick="setLang('ar',this)" class="on">العربية</button><button onclick="setLang('fr',this)">Français</button><button onclick="setLang('en',this)">English</button><button onclick="setLang('es',this)">Español</button></div>
 <label id="tTypeLabel">نوع الحساب - باختيارك</label>
 <select id="regType"><option value="private" id="optPrivate">حساب خاص</option><option value="business" id="optBusiness">حساب تجاري</option></select>
 <input id="regName" placeholder="الاسم بالكامل">
@@ -50,30 +55,19 @@ button{cursor:pointer;border:none;border-radius:12px;padding:12px;font-weight:bo
 <input id="regPhone" placeholder="رقم الهاتف" readonly onclick="document.getElementById('keypad').classList.toggle('hidden')">
 <div id="keypad" class="keypad hidden"><button onclick="addDigit('9')">9</button><button onclick="addDigit('8')">8</button><button onclick="addDigit('7')">7</button><button onclick="addDigit('6')">6</button><button onclick="addDigit('5')">5</button><button onclick="addDigit('4')">4</button><button onclick="addDigit('3')">3</button><button onclick="addDigit('2')">2</button><button onclick="addDigit('1')">1</button><button onclick="addDigit('0')">0</button><button onclick="addDigit('+')">+</button><button onclick="delDigit()">⌫</button></div>
 <button onclick="doRegister()" id="tEnter" style="background:#a855f7;width:100%">دخول</button>
-<button onclick="socialLogin('Facebook')" class="socialBtn" style="background:#1877F2"><b>f</b><span id="tFb">الرابط مع Facebook</span></button>
+<button onclick="socialLogin('Facebook')" class="socialBtn" style="background:#1877F2"><b class="notranslate">f</b><span id="tFb">الرابط مع Facebook</span></button>
 <button onclick="socialLogin('Instagram')" class="socialBtn" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)"><b>📸</b><span id="tIg">الرابط مع Instagram</span></button>
 <button onclick="socialLogin('TikTok')" class="socialBtn" style="background:#111;border:1px solid #444;color:#fff"><b>♪</b><span id="tTk">الرابط مع TikTok</span></button>
 </div>
 </div>
 
-<!-- 2. منصة اللوغو بعد التسجيل - 5 ثواني - الصورة الحقيقية -->
-<div id="splash" class="splash hidden">
-<img src="splash.jpg" style="width:100%;height:100%;object-fit:cover">
-</div>
-
-<div class="top hidden" id="topBar"><div style="color:#fff;font-size:20px">🔍</div><div class="logo">Clik <i>Look</i></div><div style="color:#fff;font-size:12px;border:1px solid #fff;padding:4px 8px;border-radius:12px">LIVE</div></div>
-
-<!-- 3. الرئيسية - المحيط -->
+<div id="splash" class="splash hidden"><img src="splash.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+<div class="top hidden" id="topBar"><div style="color:#fff;font-size:20px">🔍</div><div class="logo notranslate" translate="no">Clik <i>Look</i></div><div style="color:#fff;font-size:12px;border:1px solid #fff;padding:4px 8px;border-radius:12px">LIVE</div></div>
 <div id="page-home" class="hidden">
 <div class="tabs"><span class="active" onclick="setFeed('ocean',this)" data-k="ocean">المحيط</span><span onclick="setFeed('follow',this)" data-k="follow">أتابعه</span><span onclick="setFeed('me',this)" data-k="me">لي</span></div>
-<div style="position:relative">
-<div class="bearBox" id="bearBox">🐻‍❄️<div style="font-size:16px;margin-top:10px">الدب الأبيض</div><div style="font-size:12px;color:#aaa">فيديو المحيط</div></div>
+<div style="position:relative"><div class="bearBox" id="bearBox">🐻‍❄️<div style="font-size:16px;margin-top:10px">الدب الأبيض</div><div style="font-size:12px;color:#aaa">فيديو المحيط</div></div>
 <div class="side"><div style="position:relative"><div class="avatar" id="sideAvatar">؟</div><span style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#00e676;color:#000;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center">+</span></div><button onclick="likeMain()">❤️</button><small id="mainLikes">0</small><button onclick="showPage('chat',null)">💬</button><small>0</small><button>🔖</button><small>0</small><button onclick="openShare()">↗️</button><small>0</small></div>
-<div style="position:absolute;right:10px;bottom:16px;left:10px"><b id="feedUser">@</b><p id="feedText">الدب الأبيض</p></div>
-</div>
-<div id="feedList"></div>
-</div>
-
+<div style="position:absolute;right:10px;bottom:16px;left:10px"><b id="feedUser">@</b><p id="feedText">الدب الأبيض</p></div></div><div id="feedList"></div></div>
 <div id="page-creators" class="hidden"><div class="card"><h3 data-k="creators">المبدعون المميزون</h3><p>لا يوجد مبدعون بعد - 0</p></div></div>
 <div id="page-friends" class="hidden"><div class="card"><h3 data-k="friends">الأصدقاء</h3><div id="friendsList"></div></div></div>
 <div id="page-chat" class="hidden"><div class="card"><h3 data-k="inbox">بريد الوارد</h3><div id="chatBox"></div><input id="chatInput" placeholder="اكتب..."><button onclick="sendMsg()" style="background:#a855f7;width:100%">إرسال</button></div></div>
@@ -91,8 +85,8 @@ let posts=JSON.parse(localStorage.getItem('cl_posts')||'[]');
 let msgs=JSON.parse(localStorage.getItem('cl_msgs')||'[]');
 let following=JSON.parse(localStorage.getItem('cl_follow')||'[]');
 let stream=null,rec=null,chunks=[],isRec=false,galVideo=null,facing='user',curFeed='ocean',curLang='ar';
-let T={ar:{welcome:'مرحبا بك في Clik Look',lang:'اللغات',type:'نوع الحساب - باختيارك',phone:'رقم الهاتف',enter:'دخول',fb:'الرابط مع Facebook',ig:'الرابط مع Instagram',tk:'الرابط مع TikTok',ocean:'المحيط',follow:'أتابعه',me:'لي',creators:'المبدعون المميزون',friends:'الأصدقاء',inbox:'بريد الوارد',following:'أتابعه',followers:'متابعين',likes:'إعجاب',logout:'تسجيل الخروج',name:'الاسم بالكامل',email:'الإيميل',pass:'الرقم السري',phonePh:'رقم الهاتف',private:'حساب خاص',business:'حساب تجاري'},fr:{welcome:'Bienvenue sur Clik Look',lang:'Langues',type:'Type de compte',phone:'Téléphone',enter:'Entrer',fb:'Lien avec Facebook',ig:'Lien avec Instagram',tk:'Lien avec TikTok',ocean:'Océan',follow:'Suivis',me:'Moi',creators:'Créateurs',friends:'Amis',inbox:'Boîte',following:'Suivis',followers:'Abonnés',likes:'Likes',logout:'Déconnexion',name:'Nom complet',email:'Email',pass:'Mot de passe',phonePh:'Téléphone',private:'Compte privé',business:'Compte pro'},en:{welcome:'Welcome to Clik Look',lang:'Languages',type:'Account type',phone:'Phone',enter:'Enter',fb:'Link with Facebook',ig:'Link with Instagram',tk:'Link with TikTok',ocean:'Ocean',follow:'Following',me:'Me',creators:'Top Creators',friends:'Friends',inbox:'Inbox',following:'Following',followers:'Followers',likes:'Likes',logout:'Logout',name:'Full name',email:'Email',pass:'Password',phonePh:'Phone',private:'Private account',business:'Business account'},es:{welcome:'Bienvenido a Clik Look',lang:'Idiomas',type:'Tipo de cuenta',phone:'Teléfono',enter:'Entrar',fb:'Enlace con Facebook',ig:'Enlace con Instagram',tk:'Enlace con TikTok',ocean:'Océano',follow:'Siguiendo',me:'Yo',creators:'Creadores',friends:'Amigos',inbox:'Bandeja',following:'Siguiendo',followers:'Seguidores',likes:'Me gusta',logout:'Cerrar sesión',name:'Nombre completo',email:'Correo',pass:'Contraseña',phonePh:'Teléfono',private:'Cuenta privada',business:'Cuenta comercial'}};
-function setLang(l,btn){curLang=l;let d=T[l];document.querySelectorAll('.langRow button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');document.getElementById('tWelcome').innerText=d.welcome;document.getElementById('tLangLabel').innerText=d.lang;document.getElementById('tTypeLabel').innerText=d.type;document.getElementById('tPhoneLabel').innerText=d.phone;document.getElementById('tEnter').innerText=d.enter;document.getElementById('tFb').innerText=d.fb;document.getElementById('tIg').innerText=d.ig;document.getElementById('tTk').innerText=d.tk;document.getElementById('regName').placeholder=d.name;document.getElementById('regEmail').placeholder=d.email;document.getElementById('regPass').placeholder=d.pass;document.getElementById('regPhone').placeholder=d.phonePh;document.getElementById('optPrivate').innerText=d.private;document.getElementById('optBusiness').innerText=d.business;document.querySelectorAll('[data-k]').forEach(e=>{let k=e.getAttribute('data-k');if(d[k])e.innerText=d[k];});}
+let T={ar:{welcome:'مرحبا بك في Clik Look',lang:'اللغات',type:'نوع الحساب - باختيارك',phone:'رقم الهاتف',enter:'دخول',fb:'الرابط مع Facebook',ig:'الرابط مع Instagram',tk:'الرابط مع TikTok',ocean:'المحيط',follow:'أتابعه',me:'لي',creators:'المبدعون المميزون',friends:'الأصدقاء',inbox:'بريد الوارد',following:'أتابعه',followers:'متابعين',likes:'إعجاب',logout:'تسجيل الخروج',name:'الاسم بالكامل',email:'الإيميل',pass:'الرقم السري',phonePh:'رقم الهاتف',private:'حساب خاص',business:'حساب تجاري'},fr:{welcome:'Bienvenue sur Clik Look',lang:'Langues',type:'Type de compte - à votre choix',phone:'Numéro de téléphone',enter:'Entrée',fb:'Lien avec Facebook',ig:'Lien avec Instagram',tk:'Lien avec TikTok',ocean:'Océan',follow:'Suivis',me:'Moi',creators:'Créateurs',friends:'Amis',inbox:'Boîte',following:'Suivis',followers:'Abonnés',likes:'Likes',logout:'Déconnexion',name:'Nom complet',email:'Email',pass:'Mot de passe',phonePh:'Numéro de téléphone',private:'Compte privé',business:'Compte pro'},en:{welcome:'Welcome to Clik Look',lang:'Languages',type:'Account type - your choice',phone:'Phone number',enter:'Enter',fb:'Link with Facebook',ig:'Link with Instagram',tk:'Link with TikTok',ocean:'Ocean',follow:'Following',me:'Me',creators:'Top Creators',friends:'Friends',inbox:'Inbox',following:'Following',followers:'Followers',likes:'Likes',logout:'Logout',name:'Full name',email:'Email',pass:'Password',phonePh:'Phone number',private:'Private account',business:'Business account'},es:{welcome:'Bienvenido a Clik Look',lang:'Idiomas',type:'Tipo de cuenta - tu elección',phone:'Número de teléfono',enter:'Entrar',fb:'Enlace con Facebook',ig:'Enlace con Instagram',tk:'Enlace con TikTok',ocean:'Océano',follow:'Siguiendo',me:'Yo',creators:'Creadores',friends:'Amigos',inbox:'Bandeja',following:'Siguiendo',followers:'Seguidores',likes:'Me gusta',logout:'Cerrar sesión',name:'Nombre completo',email:'Correo',pass:'Contraseña',phonePh:'Número de teléfono',private:'Cuenta privada',business:'Cuenta comercial'}};
+function setLang(l,btn){curLang=l;let d=T[l];document.querySelectorAll('.langRow button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');document.getElementById('tWelcome').innerText=d.welcome;document.getElementById('tLangLabel').innerText=d.lang;document.getElementById('tTypeLabel').innerText=d.type;document.getElementById('tPhoneLabel').innerText=d.phone;document.getElementById('tEnter').innerText=d.enter;document.getElementById('tFb').innerText=d.fb;document.getElementById('tIg').innerText=d.ig;document.getElementById('tTk').innerText=d.tk;let n=document.getElementById('regName'),e=document.getElementById('regEmail'),p=document.getElementById('regPass'),ph=document.getElementById('regPhone');n.placeholder=d.name;n.setAttribute('placeholder',d.name);e.placeholder=d.email;e.setAttribute('placeholder',d.email);p.placeholder=d.pass;p.setAttribute('placeholder',d.pass);ph.placeholder=d.phonePh;ph.setAttribute('placeholder',d.phonePh);document.getElementById('optPrivate').innerText=d.private;document.getElementById('optBusiness').innerText=d.business;document.querySelectorAll('[data-k]').forEach(el=>{let k=el.getAttribute('data-k');if(d[k])el.innerText=d[k];});}
 function addDigit(d){document.getElementById('regPhone').value+=d;}function delDigit(){let i=document.getElementById('regPhone');i.value=i.value.slice(0,-1);}
 function save(){localStorage.setItem('cl_posts',JSON.stringify(posts));localStorage.setItem('cl_msgs',JSON.stringify(msgs));localStorage.setItem('cl_follow',JSON.stringify(following));if(user)localStorage.setItem('cl_user',JSON.stringify(user));}
 function doRegister(){let n=document.getElementById('regName').value.trim(),ph=document.getElementById('regPhone').value.trim(),em=document.getElementById('regEmail').value.trim(),pw=document.getElementById('regPass').value.trim();if(!n||!ph||!em||!pw){alert('أكمل كل الخانات');return;}user={name:n,phone:ph,email:em,type:document.getElementById('regType').value,lang:curLang};save();enterApp();}
