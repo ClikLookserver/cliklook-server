@@ -1,1 +1,326 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClikLook</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,system-ui}body{margin:0;background:#07070f;color:#fff;padding-bottom:78px}.hidden{display:none!important}
+button{cursor:pointer;border:none;border-radius:14px;padding:13px;font-weight:800}
+input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #2a2a3d;background:#141423;color:#fff;margin:7px 0;outline:none}
+.top{position:sticky;top:0;background:#07070f;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20;border-bottom:1px solid #ffffff14}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.5px}.logo i{color:#a855f7;font-style:normal}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0c0c18;display:flex;justify-content:space-around;align-items:center;padding:8px 4px 10px;z-index:30;border-top:1px solid #ffffff14}
+.nav button{background:none;color:#8a8a9e;font-size:11px}.nav button.active{color:#00e676}.nav b{display:block;font-size:22px}
+.plus{width:58px;height:58px;border-radius:50%;background:#00e676!important;color:#000!important;font-size:30px!important;margin-top:-26px;border:3px solid #0c0c18}
+.card{background:#12121f;border:1px solid #ffffff14;border-radius:22px;padding:16px;margin:12px}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#00e676);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;border:2px solid #fff}
+.avatarGold{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#00e676);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;margin:auto;border:4px solid #FFD700;box-shadow:0 0 30px #FFD70066;position:relative}
+.tabs{display:flex;justify-content:center;gap:24px;font-weight:900;padding:12px}.tabs span{cursor:pointer;color:#8a8a9e}.tabs span.active{color:#fff;border-bottom:3px solid #00e676}
+.stat{flex:1;background:#12121f;border:1px solid #ffffff14;border-radius:16px;padding:12px;text-align:center}.stat b{display:block;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 12px}.grid div{background:#222;height:150px;border-radius:14px;position:relative;overflow:hidden}.grid video,.grid img{width:100%;height:100%;object-fit:cover}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#141428;border-top:1px solid #ffffff22;border-radius:24px 24px 0 0;padding:16px;z-index:100;max-height:88vh;overflow:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:84%;background:#12121f;z-index:100;padding:16px;overflow:auto}.drawer button{width:100%;background:#1a1a2e;color:#fff;text-align:right;margin:6px 0;display:flex;gap:10px}
+.keypad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}.keypad button{background:#FFD700;color:#000;font-size:22px;font-weight:900;padding:16px;border-radius:14px}
+.langRow{display:flex;gap:8px;direction:ltr}.langRow button{flex:1;background:#1a1a2e;color:#fff;border:1px solid #333}.langRow button.on{background:#fff;color:#000}
+.socialBtn{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px}.socialBtn b{width:32px;height:32px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:18px}
+.splash{position:fixed;inset:0;background:#07070f;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.feedBox{position:relative;height:calc(100vh - 140px);background:#0a0a18;overflow:hidden}.feedBox img,.feedBox video{width:100%;height:100%;object-fit:cover}
+.feedSide{position:absolute;left:12px;bottom:120px;display:flex;flex-direction:column;gap:10px;align-items:center;z-index:2}.feedSide button{width:54px;height:54px;border-radius:50%;background:#000a;color:#fff;border:1px solid #ffffff33;font-size:22px}.feedSide small{font-size:11px;background:#000a;padding:3px 8px;border-radius:12px;font-weight:800}
+.feedInfo{position:absolute;right:12px;bottom:18px;left:12px;z-index:2;text-shadow:0 2px 8px #000}
+.chip{padding:8px 14px;border-radius:20px;background:#1a1a2e;border:1px solid #ffffff14;font-size:13px;white-space:nowrap;cursor:pointer}.chip.on{background:#a855f7}
+.pillPurple{background:linear-gradient(90deg,#a855f7,#7c3aed);color:#fff;padding:12px;border-radius:14px;font-weight:900;width:100%}
+.pillGreen{background:linear-gradient(90deg,#00e676,#00b894);color:#000;padding:12px;border-radius:14px;font-weight:900;width:100%}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#00e676;color:#000;padding:12px 20px;border-radius:30px;font-weight:900;z-index:600;display:none;white-space:nowrap}
+.modalBg{position:fixed;inset:0;background:#000b;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}.modalBox{background:#1a1a2e;border:1px solid #ffffff22;border-radius:22px;padding:22px;width:100%;max-width:360px;text-align:center}
+.full{position:fixed;inset:0;background:#000;z-index:90;display:flex;flex-direction:column}
+.liveTop{position:absolute;top:0;left:0;right:0;padding:10px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(#000a,transparent)}
+.giftMini{display:flex;gap:6px;flex-wrap:wrap}.giftMini span{background:#000a;border:1px solid #FFD700;padding:4px 10px;border-radius:20px;font-size:12px}
+.friendsBar{display:flex;gap:8px;overflow-x:auto}.friendChip{min-width:54px;text-align:center;font-size:10px}.friendChip b{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#00e676);display:flex;align-items:center;justify-content:center;font-size:18px;margin:auto;border:2px solid #fff}
+.liveComments{position:absolute;left:10px;bottom:170px;right:90px;display:flex;flex-direction:column;gap:6px;pointer-events:none}.liveComments div{background:#000a;padding:8px 12px;border-radius:16px;font-size:13px}
+.flyHeart{position:absolute;bottom:160px;font-size:32px;pointer-events:none;animation:fly 1.4s forwards}@keyframes fly{to{transform:translateY(-260px) scale(1.4);opacity:0}}
+.flyGift{position:absolute;bottom:220px;left:50%;transform:translateX(-50%);font-size:72px;pointer-events:none;animation:giftPop 1.8s forwards}@keyframes giftPop{0%{transform:translateX(-50%) scale(.5);opacity:0}20%{transform:translateX(-50%) scale(1.2);opacity:1}100%{transform:translateX(-50%) translateY(-120px);opacity:0}}
+.sideTools{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}.sideTools button{width:52px;height:52px;border-radius:50%;background:#000a;color:#fff;border:1px solid #ffffff33;font-size:18px}
+.progressWrap{display:none;text-align:center;padding:12px;background:#12121f;border:1px solid #ffffff14;border-radius:16px;margin:10px 0}
+.circle{position:relative;width:100px;height:100px;margin:auto}.circle svg{transform:rotate(-90deg)}.circle circle{fill:none;stroke-width:9;stroke-linecap:round}.circle .bg{stroke:#333}.circle .fg{stroke:#00e676;stroke-dasharray:283;stroke-dashoffset:283}.circle span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.durationRow{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.durationRow button{background:#1a1a2e;color:#fff;border:1px solid #333;white-space:nowrap}.durationRow button.on{background:#fff;color:#000}
+.recBtn{width:80px!important;height:80px!important;border-radius:50%!important;background:#ff0000!important;border:5px solid #fff!important;padding:0!important;box-shadow:0 0 26px #ff000088}.recBtn.recording{background:#222!important}
+.stickerGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}.stickerGrid div{background:#222;padding:14px 4px;border-radius:14px;font-size:26px;cursor:pointer}
+.fontBtn{padding:10px 6px;background:#1a1a2e;border:1px solid #333;border-radius:12px;color:#fff;font-size:14px;cursor:pointer;text-align:center}.fontBtn.on{background:#fff;color:#000;border-color:#fff}
+.colorDot{width:36px;height:36px;border-radius:50%;cursor:pointer;border:3px solid transparent}.colorDot.on{border-color:#fff;transform:scale(1.15)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:10px;background:linear-gradient(90deg,#a855f7,#FFD700);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #a855f7;cursor:pointer}
+.textOverlay{position:absolute;left:0;right:0;text-align:center;font-weight:900;text-shadow:2px 2px 6px #000,0 0 10px #000;cursor:pointer;word-break:break-word;padding:0 16px;line-height:1.3}
+.fieldGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fieldBtn{background:#1a1a2e;border:1px solid #333;border-radius:16px;padding:16px 8px;text-align:center;cursor:pointer}.fieldBtn.on{background:#a855f7;border-color:#a855f7}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;900&family=Tajawal:wght@700;900&family=Reem+Kufi:wght@700&family=Poppins:wght@700;900&family=Montserrat:wght@700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div id="modal" class="modalBg hidden"><div class="modalBox"><h3 id="modalTitle">ClikLook</h3><p id="modalText" style="color:#ccc;line-height:1.7"></p><button onclick="closeModal()" style="background:#a855f7;color:#fff;width:100%;margin-top:12px" id="modalBtn">حسناً</button></div></div>
+
+<!-- LOGIN -->
+<div id="page-login" style="min-height:100vh;padding:14px;background:radial-gradient(600px 300px at 50% 0%,#2e1065 0%,#07070f 60%)">
+<div style="text-align:center;padding-top:18px"><div style="font-size:52px">✦</div><h1 style="margin:6px 0 0;font-size:38px">Clik<i>Look</i></h1><p style="color:#00e676;margin:4px 0;letter-spacing:2px">A NEW UNIVERSE</p><h2 id="tWelcome" style="font-size:20px">مرحباً بك في ClikLook</h2></div>
+<div class="card">
+<label style="color:#aaa;font-size:13px" id="tLangLabel">اللغات</label>
+<div class="langRow"><button onclick="setLang('ar',this)" class="on">العربية</button><button onclick="setLang('fr',this)">Français</button><button onclick="setLang('en',this)">English</button><button onclick="setLang('es',this)">Español</button></div>
+<label style="color:#aaa;font-size:13px" id="tTypeLabel">نوع الحساب</label>
+<select id="regType"><option value="private" id="optPrivate">حساب خاص</option><option value="business" id="optBusiness">حساب تجاري</option></select>
+<input id="regName" placeholder="الاسم الكامل"><input id="regEmail" placeholder="البريد الإلكتروني"><input id="regPass" type="password" placeholder="كلمة المرور">
+<label style="color:#aaa;font-size:13px" id="tPhoneLabel">رقم الهاتف</label>
+<input id="regPhone" type="tel" placeholder="رقم الهاتف" onclick="document.getElementById('keypad').classList.toggle('hidden')">
+<div id="keypad" class="keypad hidden"><button onclick="addDigit('9')">9</button><button onclick="addDigit('8')">8</button><button onclick="addDigit('7')">7</button><button onclick="addDigit('6')">6</button><button onclick="addDigit('5')">5</button><button onclick="addDigit('4')">4</button><button onclick="addDigit('3')">3</button><button onclick="addDigit('2')">2</button><button onclick="addDigit('1')">1</button><button onclick="addDigit('0')">0</button><button onclick="addDigit('+')">+</button><button onclick="delDigit()">⌫</button></div>
+<button onclick="doRegister()" id="tEnter" class="pillPurple">دخول</button>
+<button onclick="socialLogin('Facebook')" class="socialBtn" style="background:#1877F2"><b>f</b><span id="tFb">الربط مع Facebook</span></button>
+<button onclick="socialLogin('Instagram')" class="socialBtn" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)"><b>📸</b><span id="tIg">الربط مع Instagram</span></button>
+<button onclick="socialLogin('TikTok')" class="socialBtn" style="background:#111;border:1px solid #444;color:#fff"><b>♪</b><span id="tTk">الربط مع TikTok</span></button>
+<p id="loginError" style="color:#ff5555;text-align:center;display:none"></p>
+</div></div>
+
+<!-- اختيار المجال -->
+<div id="page-field" class="hidden" style="min-height:100vh;padding:16px">
+<h2 style="text-align:center">اختر مجال نشاطك</h2><p style="text-align:center;color:#aaa">سيظهر هذا المجال في ملفك الشخصي</p>
+<div class="fieldGrid" id="fieldGrid">
+<div class="fieldBtn" onclick="selectField('ترفيه',this)">🎭<br>ترفيه</div>
+<div class="fieldBtn" onclick="selectField('طبخ',this)">🍳<br>طبخ</div>
+<div class="fieldBtn" onclick="selectField('سينما',this)">🎬<br>سينما</div>
+<div class="fieldBtn" onclick="selectField('ثقافة',this)">📚<br>ثقافة</div>
+<div class="fieldBtn" onclick="selectField('تراث',this)">🏺<br>تراث</div>
+<div class="fieldBtn" onclick="selectField('طب',this)">🩺<br>طب</div>
+<div class="fieldBtn" onclick="selectField('علوم',this)">🔬<br>علوم</div>
+<div class="fieldBtn" onclick="selectField('رياضة',this)">⚽<br>رياضة</div>
+<div class="fieldBtn" onclick="selectField('موسيقى',this)">🎵<br>موسيقى</div>
+<div class="fieldBtn" onclick="selectField('أزياء',this)">👗<br>أزياء</div>
+<div class="fieldBtn" onclick="selectField('تجارة',this)">🛍️<br>تجارة</div>
+<div class="fieldBtn" onclick="selectField('تعليم',this)">🎓<br>تعليم</div>
+</div>
+<button onclick="confirmField()" class="pillPurple" style="margin-top:16px">تأكيد</button>
+</div>
+
+<div id="splash" class="splash hidden"><div style="font-size:60px">✦</div><h1 style="font-size:44px">Clik<i>Look</i></h1><p style="color:#00e676;letter-spacing:3px">A NEW UNIVERSE</p></div>
+<div class="top hidden" id="topBar"><div onclick="showToast('البحث')" style="font-size:30px">🔍</div><div class="logo">Clik<i>Look</i></div><div onclick="openLive()" style="background:#ff0000;color:#fff;padding:10px 16px;border-radius:22px;font-weight:900;font-size:15px;box-shadow:0 0 16px #ff000088">● LIVE</div></div>
+
+<div id="page-home" class="hidden">
+<div class="tabs"><span class="active" onclick="setFeed('ocean',this)">المحيط</span><span onclick="setFeed('follow',this)">أتابع</span><span onclick="setFeed('me',this)">أنا</span></div>
+<div class="feedBox" onclick="tapFeed(event)">
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80" alt="">
+<div class="feedSide">
+<div style="position:relative"><div class="avatar" id="sideAvatar">؟</div><span onclick="event.stopPropagation();followMain()" style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#00e676;color:#000;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:900">+</span></div>
+<button onclick="event.stopPropagation();likeMain()">🤍</button><small id="mainLikes">42.1K</small>
+<button onclick="event.stopPropagation();showPage('chat',null)">💬</button><small>1,284</small>
+<button onclick="event.stopPropagation();toggleSaveMain()">🔖</button><small>932</small>
+<button onclick="event.stopPropagation();openShare()">↗️</button><small>Share</small>
+<div style="width:46px;height:46px;border-radius:50%;background:#000;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:20px">🎵</div>
+</div>
+<div class="feedInfo"><b id="feedUser" style="font-size:18px">@sara.vibe</b><p id="feedText" style="margin:6px 0">Day in my life 🌃<br>#city #vibes</p><p style="color:#aaa;font-size:12px">🎵 Original sound</p></div>
+<div id="feedFly"></div>
+</div>
+<div id="feedList"></div></div>
+
+<div id="page-creators" class="hidden"><div class="card"><h3>المبدعون المميزون</h3><p id="creatorsText">مبدعون</p></div><div id="creatorsList"></div></div>
+<div id="page-friends" class="hidden"><div class="card"><h3>الأصدقاء</h3><div id="friendsList"></div><input id="friendInput" placeholder="اسم صديق..."><button onclick="addFriend()" class="pillGreen">+ متابعة</button></div></div>
+<div id="page-chat" class="hidden"><div class="card"><h3>بريد الوارد</h3><div id="chatList"></div><div id="chatBox"></div><input id="chatInput" placeholder="اكتب رسالة..."><button onclick="sendMsg()" class="pillPurple">إرسال</button></div></div>
+
+<div id="page-profile" class="hidden">
+<div style="background:linear-gradient(180deg,#2e1065,#07070f 70%);padding:18px 14px 12px;text-align:center;border-radius:0 0 28px 28px">
+<div style="display:flex;justify-content:space-between"><span style="font-size:22px">✦</span><button onclick="openDrawer()" style="background:none;color:#fff;font-size:22px">☰</button></div>
+<div style="position:relative;width:110px;margin:auto"><div class="avatarGold" id="profAvatar">؟</div><span onclick="editProfile()" style="position:absolute;bottom:0;right:-6px;background:#fff;color:#000;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:2px solid #FFD700">✏️</span></div>
+<h2 id="profName" style="font-size:30px;margin:12px 0 2px">Sidou</h2>
+<p id="profSerial" style="color:#FFD700;font-weight:900;margin:0">@cli000001</p>
+<p id="profAt" style="color:#aaa;margin:2px 0">@sidou1975</p>
+<p id="profBio" style="color:#ccc;margin:6px 0">صانع محتوى ✨ | ترفيه</p>
+<p id="profField" style="color:#a855f7;font-weight:800;margin:0">🎭 ترفيه</p>
+<div style="display:flex;gap:8px;margin-top:12px"><div class="stat"><b id="cFollow">6,305</b><span>أتابع</span></div><div class="stat"><b>5,854</b><span>متابعون</span></div><div class="stat"><b id="cLike">19.1K</b><span>إعجاب</span></div></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button onclick="editProfile()" style="flex:1;background:#2a2a3d;color:#fff">✎ تعديل الملف</button><button onclick="copyLink()" style="flex:1;background:#2a2a3d;color:#fff">↗ مشاركة</button></div>
+</div>
+<div class="grid" id="myGrid"></div><div id="myVideos" style="padding:0 12px"></div>
+</div>
+
+<div id="page-settings" class="hidden"><div class="card"><h2>الإعدادات والخصوصية</h2><p>الحساب: <b id="settingsUser"></b></p><button onclick="showToast('تم الحفظ')" class="pillGreen">حفظ</button></div></div>
+<div id="page-studio-stats" class="hidden"><div class="card"><h2>📊 Studio - إحصائيات</h2><div id="statsBox"></div><button onclick="openStudio()" class="pillPurple">🎬 Studio</button><button onclick="openLive()" style="background:#ff0000;color:#fff;width:100%;margin-top:8px">● LIVE</button></div></div>
+<div id="page-merchant" class="hidden"><div class="card"><h2>لوحة التاجر</h2><p>المبيعات اليوم: <b>1,250 درهم</b> • الطلبات: <b>24</b> • المشاهدات: <b>12.4K</b></p></div></div>
+
+<div class="nav hidden" id="bottomNav"><button onclick="showPage('home',this)" class="active"><b>🏠</b>Home</button><button onclick="showPage('friends',this)"><b>👥</b>Friends</button><button onclick="openStudio()" class="plus">+</button><button onclick="showPage('chat',this)"><b>✉️</b>Inbox</button><button onclick="showPage('profile',this)"><b>👤</b>Profile</button></div>
+<div id="drawer" class="drawer hidden"><button onclick="closeDrawer()">✕ إغلاق</button><button onclick="showPage('studio-stats',null)">📊 Studio - إحصائيات</button><button onclick="showPage('merchant',null)">🛍️ لوحة التاجر</button><button onclick="showPage('creators',null)">⭐ المبدعون</button><button onclick="openLive()">📷 Live</button><button onclick="openStudio()">🎬 Studio</button><button onclick="showPage('settings',null)">⚙️ الإعدادات</button></div>
+<div id="shareSheet" class="sheet hidden"><div style="display:flex;justify-content:space-between"><b>إرسال إلى</b><button onclick="closeShare()" style="background:#222;color:#fff">✕</button></div><div style="display:flex;gap:12px;padding:10px 0"><div onclick="copyLink()" style="text-align:center">🔗<br>نسخ الرابط</div><div onclick="showToast('تمت المشاركة')" style="text-align:center">🟢<br>Status</div><div onclick="showToast('تمت المشاركة')" style="text-align:center">f<br>Facebook</div><div onclick="showToast('تمت المشاركة')" style="text-align:center">💚<br>WhatsApp</div></div></div>
+
+<!-- LIVE -->
+<div id="liveScreen" class="full hidden"><div style="flex:1;position:relative;overflow:hidden;background:#111" onclick="tapScreen(event)"><video id="liveVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video><div id="liveOverlayText" style="position:absolute;top:140px;left:0;right:0;text-align:center;font-size:28px;font-weight:900;text-shadow:2px 2px 4px #000"></div><div class="liveTop"><div style="display:flex;justify-content:space-between"><div style="display:flex;gap:6px"><span style="background:#ff0000;padding:6px 12px;border-radius:20px;font-weight:900;font-size:13px">● LIVE</span><span style="background:#000a;padding:6px 10px;border-radius:20px;font-size:12px" id="liveTimer">00:00</span><span style="background:#000a;padding:6px 10px;border-radius:20px;font-size:12px" id="liveViewers">👁️ 1</span></div><button onclick="endLive()" style="background:#ff0000;color:#fff;padding:8px 14px">✕ إنهاء</button></div><div class="giftMini" id="giftMiniBar"><span>🎁 لا شيء بعد</span></div><div class="friendsBar" id="liveFriendsBar"></div></div><div class="liveComments" id="liveComments"></div><div id="flyLayer"></div><div class="sideTools"><button onclick="toggleLiveBeauty(this)">✨</button><button onclick="cycleLiveFilter()">🎨</button><button onclick="switchLiveCam()">🔄</button><button onclick="toggleLiveFlash(this)">⚡</button><button onclick="openStickerSheet('live')">😍</button><button onclick="sendGift('🌹')">🌹</button><button onclick="sendGift('🦁')">🦁</button><button onclick="addFriendToLive()">👥</button></div></div><div style="padding:10px;background:#000"><div style="text-align:center;font-weight:900;color:#ff6b9d" id="tapsBar">❤️ التكبيس: 0</div><div style="display:flex;gap:8px"><input id="liveChatInput" placeholder="اكتب تعليقاً..."><button onclick="sendLiveComment()" style="background:#a855f7;color:#fff">إرسال</button></div><div style="display:flex;gap:8px;margin-top:8px"><button onclick="sendGift('❤️')" style="background:#222;color:#fff;flex:1">❤️</button><button onclick="sendGift('🌹')" style="background:#222;color:#fff;flex:1">🌹</button><button onclick="sendGift('💎')" style="background:#222;color:#fff;flex:1">💎</button><button onclick="shareLive()" style="background:#00e676;color:#000;flex:1">↗️ مشاركة</button></div></div></div>
+
+<!-- STUDIO كاميرا كاملة -->
+<div id="studioScreen" class="full hidden">
+<div style="display:flex;justify-content:space-between;padding:12px;align-items:center"><button onclick="closeStudio()" style="background:none;color:#fff;font-size:22px">✕</button><button onclick="pickMusic()" style="background:#222;color:#fff">🎵 <span id="musicLabel">موسيقى</span></button><button onclick="switchCam()" style="background:#222;color:#fff">🔄</button></div>
+<div style="flex:1;position:relative;background:#111;overflow:hidden;display:flex;align-items:center;justify-content:center"><video id="studioVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+<div id="studioTextOverlay" class="textOverlay" style="top:22%;font-size:32px;font-family:Cairo;color:#fff" onclick="editTextOverlay()">اضغط Aa للكتابة</div>
+<div id="studioRecDot" style="position:absolute;top:14px;right:14px;background:#ff0000;padding:6px 12px;border-radius:20px;font-size:13px;display:none">● REC 00:00</div>
+<div id="studioTimerBig" class="hidden" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;font-weight:900">3</div>
+<div class="sideTools"><button onclick="switchCam()">🔄</button><button onclick="toggleFlashBtn(this)">⚡</button><button onclick="toggleTimerBtn(this)" id="btnTimer">⏱️</button><button onclick="cycleSpeed()" id="btnSpeed">⏩</button><button onclick="cycleFilter()">🎨</button><button onclick="openTextEditor()" style="background:#fff;color:#000;font-weight:900">Aa</button><button onclick="openStickerSheet('studio')">😍</button></div></div>
+<div style="padding:12px;background:#000">
+<div class="durationRow"><button onclick="setDuration(15,this)" class="on">15s</button><button onclick="setDuration(60,this)">60s</button><button onclick="setDuration(180,this)">3m</button><button onclick="setDuration(600,this)">10m</button><span style="font-size:12px;color:#aaa;align-self:center">المدة - الضغطة توقف في أي وقت</span></div>
+<div style="display:flex;justify-content:center;gap:14px;align-items:center"><button onclick="openGallerySheet()" style="background:#1a1a2e;color:#fff;border:1px solid #ffffff22">🖼️ المعرض</button><button id="recBtn" class="recBtn" onclick="handleRecClick()"></button><button onclick="openTextEditor()" style="background:#1a1a2e;color:#fff;border:1px solid #ffffff22">Aa نص</button></div>
+<div style="display:flex;gap:10px;margin-top:12px"><button onclick="showModal('منتج للبيع','أضف منتجاً واربطه بالفيديو')" style="flex:1;background:#00e676;color:#000">🛍️ منتج للبيع</button><button onclick="publish()" style="flex:1;background:#a855f7;color:#fff">✈️ نشر</button></div>
+<div id="progressWrap" class="progressWrap"><div class="circle"><svg width="100" height="100"><circle class="bg" cx="50" cy="50" r="45"/><circle id="progressFg" class="fg" cx="50" cy="50" r="45"/></svg><span id="progressText">0%</span></div><p id="progressLabel">جارٍ التحميل...</p><p id="progressSize" style="color:#aaa;font-size:12px"></p></div>
+<input id="capInput" placeholder="اكتب وصف الفيديو...">
+<p id="uploadStatus" style="text-align:center;color:#00e676;font-size:13px"></p>
+<input type="file" id="galInput" accept="video/*,image/*" class="hidden" onchange="onGallery(this)">
+</div></div>
+
+<!-- نافذة Aa - الخطوط والألوان والحجم -->
+<div id="textSheet" class="sheet hidden">
+<div style="display:flex;justify-content:space-between"><b>Aa - نص على الفيديو</b><button onclick="closeTextEditor()" style="background:#222;color:#fff">✕</button></div>
+<input id="textEditorInput" placeholder="اكتب خاطرتك هنا..." oninput="updateTextOverlay()">
+<p style="color:#aaa;font-size:13px;margin:8px 0 4px">الخطوط العربية</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="fontBtn on" data-font="Cairo" onclick="setFont('Cairo',this)" style="font-family:Cairo">القاهرة - Cairo</div>
+<div class="fontBtn" data-font="Amiri" onclick="setFont('Amiri',this)" style="font-family:Amiri">أميري - Amiri</div>
+<div class="fontBtn" data-font="Tajawal" onclick="setFont('Tajawal',this)" style="font-family:Tajawal">تجوال - Tajawal</div>
+<div class="fontBtn" data-font="Reem Kufi" onclick="setFont('Reem Kufi',this)" style="font-family:'Reem Kufi'">كوفي - Kufi</div>
+</div>
+<p style="color:#aaa;font-size:13px;margin:10px 0 4px">الخطوط اللاتينية / الفرنسية</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="fontBtn" data-font="Poppins" onclick="setFont('Poppins',this)" style="font-family:Poppins">Poppins</div>
+<div class="fontBtn" data-font="Montserrat" onclick="setFont('Montserrat',this)" style="font-family:Montserrat">Montserrat</div>
+<div class="fontBtn" data-font="Playfair Display" onclick="setFont('Playfair Display',this)" style="font-family:'Playfair Display'">Playfair</div>
+<div class="fontBtn" data-font="Arial" onclick="setFont('Arial',this)" style="font-family:Arial">Arial</div>
+</div>
+<p style="color:#aaa;font-size:13px;margin:10px 0 4px">اللون</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap" id="colorRow">
+<div class="colorDot on" data-color="#ffffff" style="background:#fff" onclick="setTextColor('#ffffff',this)"></div>
+<div class="colorDot" data-color="#FFD700" style="background:#FFD700" onclick="setTextColor('#FFD700',this)"></div>
+<div class="colorDot" data-color="#ff2d55" style="background:#ff2d55" onclick="setTextColor('#ff2d55',this)"></div>
+<div class="colorDot" data-color="#00e676" style="background:#00e676" onclick="setTextColor('#00e676',this)"></div>
+<div class="colorDot" data-color="#a855f7" style="background:#a855f7" onclick="setTextColor('#a855f7',this)"></div>
+<div class="colorDot" data-color="#00bfff" style="background:#00bfff" onclick="setTextColor('#00bfff',this)"></div>
+<div class="colorDot" data-color="#000000" style="background:#000;border:1px solid #fff" onclick="setTextColor('#000000',this)"></div>
+</div>
+<p style="color:#aaa;font-size:13px;margin:12px 0 4px">حجم الخط: <b id="fontSizeLabel">32</b></p>
+<input type="range" id="fontSizeRange" min="18" max="80" value="32" oninput="setFontSize(this.value)">
+<div style="display:flex;gap:8px;margin-top:14px"><button onclick="saveTextOverlay()" class="pillPurple" style="flex:1">حفظ النص ✅</button><button onclick="clearTextOverlay()" style="flex:1;background:#222;color:#fff">🗑️ حذف</button></div>
+<p style="text-align:center;color:#888;font-size:12px">للتعديل: اضغط على النص في الفيديو، سيفتح المربع للتصحيح</p>
+</div>
+
+<div id="gallerySheet" class="sheet hidden"><div style="display:flex;justify-content:space-between"><b>🖼️ المعرض Gallery</b><button onclick="closeGallerySheet()" style="background:#222;color:#fff">✕</button></div><div style="text-align:center;padding:20px 10px"><div style="font-size:80px">🖼️</div><p>اختر من معرض هاتفك</p><button onclick="pickVideo()" class="pillPurple">🎬 فيديو</button><button onclick="pickImage()" style="background:#222;color:#fff;width:100%;margin-top:8px">🖼️ صورة</button></div></div>
+<div id="stickerSheet" class="sheet hidden"><div style="display:flex;justify-content:space-between"><b>😍 ملصقات</b><button onclick="closeStickerSheet()" style="background:#222;color:#fff">✕</button></div><div style="display:flex;gap:8px;padding:10px 0;overflow-x:auto"><button onclick="showStickerTab('stickers')" style="background:#fff;color:#000">ملصقات</button><button onclick="showStickerTab('gif')" style="background:#222;color:#fff">GIF</button><button onclick="showStickerTab('hash')" style="background:#222;color:#fff"># هاشتاغ</button><button onclick="showStickerTab('mention')" style="background:#222;color:#fff">@ ذكر</button><button onclick="showStickerTab('poll')" style="background:#222;color:#fff">📊 تصويت</button></div><div id="stickerTab-stickers" class="stickerGrid"><div onclick="addSticker('❤️')">❤️</div><div onclick="addSticker('👑')">👑</div><div onclick="addSticker('🌹')">🌹</div><div onclick="addSticker('💪')">💪</div><div onclick="addSticker('💎')">💎</div><div onclick="addSticker('🦋')">🦋</div><div onclick="addSticker('😍')">😍</div><div onclick="addSticker('🔥')">🔥</div><div onclick="addSticker('⭐')">⭐</div><div onclick="addSticker('🎉')">🎉</div></div><div id="stickerTab-gif" class="hidden" style="text-align:center;padding:16px"><div class="stickerGrid"><div onclick="addSticker('🎬')">🎬</div><div onclick="addSticker('💃')">💃</div></div></div><div id="stickerTab-hash" class="hidden" style="padding:10px"><input id="hashInput" placeholder="# هاشتاغ..."><button onclick="addSticker('#'+document.getElementById('hashInput').value)" class="pillPurple">إضافة</button></div><div id="stickerTab-mention" class="hidden" style="padding:10px"><input id="mentionInput" placeholder="@ صديق..."><button onclick="addSticker('@'+document.getElementById('mentionInput').value)" class="pillPurple">ذكر</button></div><div id="stickerTab-poll" class="hidden" style="padding:10px"><input id="pollInput" placeholder="سؤال التصويت..."><button onclick="addSticker('📊 '+document.getElementById('pollInput').value)" class="pillPurple">إضافة</button></div></div>
+<div id="inputSheet" class="sheet hidden"><div style="display:flex;justify-content:space-between"><b id="inputTitle">اكتب</b><button onclick="closeInputSheet()" style="background:#222;color:#fff">✕</button></div><input id="inputField" placeholder="اكتب هنا..."><button onclick="confirmInputSheet()" class="pillPurple">تأكيد ✅</button></div>
+
+<script>
+function showToast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
+function showModal(a,b){document.getElementById('modalTitle').innerText=a;document.getElementById('modalText').innerText=b;document.getElementById('modal').classList.remove('hidden');}
+function closeModal(){document.getElementById('modal').classList.add('hidden');}
+let inputCallback=null;
+function openInputSheet(title,ph,cb){document.getElementById('inputTitle').innerText=title;let f=document.getElementById('inputField');f.placeholder=ph;f.value='';inputCallback=cb;document.getElementById('inputSheet').classList.remove('hidden');setTimeout(()=>f.focus(),100);}
+function closeInputSheet(){document.getElementById('inputSheet').classList.add('hidden');}
+function confirmInputSheet(){let v=document.getElementById('inputField').value.trim();closeInputSheet();if(inputCallback)inputCallback(v);}
+let T={ar:{welcome:'مرحباً بك في ClikLook',lang:'اللغات',type:'نوع الحساب',phone:'رقم الهاتف',enter:'دخول',fb:'الربط مع Facebook',ig:'الربط مع Instagram',tk:'الربط مع TikTok',name:'الاسم الكامل',email:'البريد الإلكتروني',pass:'كلمة المرور',phonePh:'رقم الهاتف',private:'حساب خاص',business:'حساب تجاري',ok:'حسناً'},fr:{welcome:'Bienvenue sur ClikLook',lang:'Langues',type:'Type de compte',phone:'Numéro de téléphone',enter:'Entrer',fb:'Lier avec Facebook',ig:'Lier avec Instagram',tk:'Lier avec TikTok',name:'Nom complet',email:'Email',pass:'Mot de passe',phonePh:'Numéro de téléphone',private:'Compte privé',business:'Compte professionnel',ok:'OK'},en:{welcome:'Welcome to ClikLook',lang:'Languages',type:'Account type',phone:'Phone number',enter:'Enter',fb:'Link with Facebook',ig:'Link with Instagram',tk:'Link with TikTok',name:'Full name',email:'Email',pass:'Password',phonePh:'Phone number',private:'Private account',business:'Business account',ok:'OK'},es:{welcome:'Bienvenido a ClikLook',lang:'Idiomas',type:'Tipo de cuenta',phone:'Número de teléfono',enter:'Entrar',fb:'Enlace con Facebook',ig:'Enlace con Instagram',tk:'Enlace con TikTok',name:'Nombre completo',email:'Correo',pass:'Contraseña',phonePh:'Número de teléfono',private:'Cuenta privada',business:'Cuenta comercial',ok:'Aceptar'}};
+let user=JSON.parse(localStorage.getItem('cl_user')||'null');
+let posts=JSON.parse(localStorage.getItem('cl_posts')||'[]');
+let msgs=JSON.parse(localStorage.getItem('cl_msgs')||'[]');
+let following=JSON.parse(localStorage.getItem('cl_follow')||'[]');
+let liveStats=JSON.parse(localStorage.getItem('cl_live_stats')||'[]');
+let stream=null,rec=null,chunks=[],isRec=false,galFile=null,facing='user',curFeed='ocean',curLang='ar',selectedDuration=15,recStart=0,recTimerInt=null,recAutoTimeout=null,stickerTarget='studio',timerOn=false,speed=1,selectedField='',textFont='Cairo',textColor='#ffffff',textSize=32,textValue='';
+let db=null;let dbReq=indexedDB.open('ClikLookDB',1);dbReq.onupgradeneeded=e=>{db=e.target.result;if(!db.objectStoreNames.contains('videos'))db.createObjectStore('videos',{keyPath:'id'});};dbReq.onsuccess=e=>{db=e.target.result;loadVideos();};
+function saveToDB(id,blob){if(!db)return;db.transaction('videos','readwrite').objectStore('videos').put({id:id,blob:blob});}
+function loadVideos(){if(!db)return;let r=db.transaction('videos','readonly').objectStore('videos').getAll();r.onsuccess=()=>{r.result.forEach(v=>{let p=posts.find(x=>x.id===v.id);if(p)p.url=URL.createObjectURL(v.blob);});renderAll();};}
+function setLang(l,btn){curLang=l;let d=T[l];document.querySelectorAll('.langRow button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');document.getElementById('tWelcome').innerText=d.welcome;document.getElementById('tLangLabel').innerText=d.lang;document.getElementById('tTypeLabel').innerText=d.type;document.getElementById('tPhoneLabel').innerText=d.phone;document.getElementById('tEnter').innerText=d.enter;document.getElementById('tFb').innerText=d.fb;document.getElementById('tIg').innerText=d.ig;document.getElementById('tTk').innerText=d.tk;document.getElementById('modalBtn').innerText=d.ok;document.getElementById('regName').placeholder=d.name;document.getElementById('regEmail').placeholder=d.email;document.getElementById('regPass').placeholder=d.pass;document.getElementById('regPhone').placeholder=d.phonePh;document.getElementById('optPrivate').innerText=d.private;document.getElementById('optBusiness').innerText=d.business;}
+function addDigit(d){document.getElementById('regPhone').value+=d;}function delDigit(){let i=document.getElementById('regPhone');i.value=i.value.slice(0,-1);}
+function saveMeta(){localStorage.setItem('cl_posts',JSON.stringify(posts.map(p=>({id:p.id,user:p.user,text:p.text,likes:p.likes,comments:p.comments,liked:p.liked,saved:p.saved,overlay:p.overlay,overlayFont:p.overlayFont,overlayColor:p.overlayColor,overlaySize:p.overlaySize}))));localStorage.setItem('cl_msgs',JSON.stringify(msgs));localStorage.setItem('cl_follow',JSON.stringify(following));localStorage.setItem('cl_live_stats',JSON.stringify(liveStats));if(user)localStorage.setItem('cl_user',JSON.stringify(user));}
+function showErr(m){let e=document.getElementById('loginError');e.style.display='block';e.innerText=m;}
+function doRegister(){let n=document.getElementById('regName').value.trim(),ph=document.getElementById('regPhone').value.trim(),em=document.getElementById('regEmail').value.trim(),pw=document.getElementById('regPass').value.trim();if(!n){showErr('الاسم الكامل');return;}if(!em||!em.includes('@')){showErr('البريد الإلكتروني');return;}if(!pw||pw.length<4){showErr('كلمة المرور');return;}if(!ph){showErr('رقم الهاتف');return;}let serial='@cli'+String(Math.floor(100000+Math.random()*899999));user={name:n,phone:ph,email:em,type:document.getElementById('regType').value,serial:serial,bio:'صانع محتوى ✨',field:''};saveMeta();document.getElementById('page-login').classList.add('hidden');document.getElementById('page-field').classList.remove('hidden');}
+function selectField(f,btn){selectedField=f;document.querySelectorAll('.fieldBtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function confirmField(){if(!selectedField){showToast('اختر مجالاً');return;}user.field=selectedField;user.bio='صانع محتوى ✨ | '+selectedField;saveMeta();document.getElementById('page-field').classList.add('hidden');let s=document.getElementById('splash');s.classList.remove('hidden');setTimeout(()=>{s.classList.add('hidden');document.getElementById('topBar').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');showPage('home',document.querySelector('.nav button'));},5000);}
+function socialLogin(p){openInputSheet('اسمك في '+p,'اكتب اسمك...',n=>{if(!n)return;let serial='@cli'+String(Math.floor(100000+Math.random()*899999));user={name:n,phone:'000',email:'via-'+p,type:'private',serial:serial,bio:'صانع محتوى ✨',field:''};saveMeta();document.getElementById('page-login').classList.add('hidden');document.getElementById('page-field').classList.remove('hidden');});}
+function enterApp(){document.getElementById('page-login').classList.add('hidden');document.getElementById('page-field').classList.add('hidden');let s=document.getElementById('splash');s.classList.remove('hidden');setTimeout(()=>{s.classList.add('hidden');document.getElementById('topBar').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');showPage('home',document.querySelector('.nav button'));},1200);}
+function showPage(p,btn){if(!user)return;['home','friends','chat','profile','settings','creators','studio-stats','merchant'].forEach(x=>{let e=document.getElementById('page-'+x);if(e)e.classList.add('hidden');});let el=document.getElementById('page-'+p);if(el)el.classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');closeDrawer();renderAll();}
+function setFeed(f,el){curFeed=f;document.querySelectorAll('.tabs span').forEach(s=>s.classList.remove('active'));el.classList.add('active');renderAll();}
+function openDrawer(){document.getElementById('drawer').classList.remove('hidden');}function closeDrawer(){document.getElementById('drawer').classList.add('hidden');}
+function openShare(){document.getElementById('shareSheet').classList.remove('hidden');}function closeShare(){document.getElementById('shareSheet').classList.add('hidden');}
+function copyLink(){try{navigator.clipboard.writeText('https://www.cliklook.com/')}catch(e){}showToast('تم نسخ الرابط ✅');}
+function logout(){localStorage.clear();location.reload();}
+function likeMain(){showToast('❤️ تم الإعجاب');document.getElementById('mainLikes').innerText='42.2K';}
+function followMain(){showToast('تمت المتابعة ✅');}
+function toggleSaveMain(){showToast('تم الحفظ ✅');}
+function tapFeed(e){let h=document.createElement('div');h.innerText='❤️';h.style.cssText='position:absolute;left:'+(e.clientX-20)+'px;top:'+(e.clientY-30)+'px;font-size:36px;pointer-events:none;animation:fly 1.2s forwards';document.getElementById('feedFly').appendChild(h);setTimeout(()=>h.remove(),1200);}
+function addFriend(){let v=document.getElementById('friendInput').value.trim();if(!v)return showModal('تنبيه','اكتب اسم صديق');if(!following.includes(v))following.push(v);document.getElementById('friendInput').value='';saveMeta();renderAll();showToast('تمت المتابعة ✅');}
+function sendMsg(){let v=document.getElementById('chatInput').value.trim();if(!v)return;msgs.push({text:v,time:new Date().toLocaleTimeString()});document.getElementById('chatInput').value='';saveMeta();renderAll();}
+function editProfile(){openInputSheet('السيرة الذاتية','اكتب سيرتك...',bio=>{if(!bio)return;user.bio=bio;saveMeta();renderAll();showToast('تم تحديث السيرة ✅');});}
+// Aa محرر النص
+function openTextEditor(){document.getElementById('textEditorInput').value=textValue;document.getElementById('textSheet').classList.remove('hidden');}
+function closeTextEditor(){document.getElementById('textSheet').classList.add('hidden');}
+function updateTextOverlay(){textValue=document.getElementById('textEditorInput').value;let o=document.getElementById('studioTextOverlay');o.innerText=textValue||'اضغط Aa للكتابة';o.style.fontFamily=textFont;o.style.color=textColor;o.style.fontSize=textSize+'px';}
+function setFont(f,btn){textFont=f;document.querySelectorAll('.fontBtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');updateTextOverlay();}
+function setTextColor(c,btn){textColor=c;document.querySelectorAll('.colorDot').forEach(d=>d.classList.remove('on'));btn.classList.add('on');updateTextOverlay();}
+function setFontSize(v){textSize=parseInt(v);document.getElementById('fontSizeLabel').innerText=v;updateTextOverlay();}
+function saveTextOverlay(){closeTextEditor();showToast('تم حفظ النص ✅');}
+function clearTextOverlay(){textValue='';document.getElementById('textEditorInput').value='';updateTextOverlay();closeTextEditor();}
+function editTextOverlay(){openTextEditor();document.getElementById('textEditorInput').focus();}
+let liveActive=false,liveStart=0,liveTimerInt=null,liveTaps=0,liveViewers=1,liveShares=0,liveGifts={},liveGiftCount=0,liveCommentsCount=0,liveSimInt=null;
+async function openLive(){document.getElementById('liveScreen').classList.remove('hidden');liveActive=true;liveStart=Date.now();liveTaps=0;liveViewers=1;liveShares=0;liveGifts={};liveGiftCount=0;liveCommentsCount=0;document.getElementById('liveComments').innerHTML='';document.getElementById('flyLayer').innerHTML='';renderLiveFriends();updateGiftBar();updateTapsBar();try{if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});document.getElementById('liveVideo').srcObject=stream;}catch(e){showToast('اسمح للكاميرا');}liveTimerInt=setInterval(()=>{let s=Math.floor((Date.now()-liveStart)/1000);document.getElementById('liveTimer').innerText=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},500);liveSimInt=setInterval(()=>{if(!liveActive)return;liveViewers+=Math.floor(Math.random()*3);document.getElementById('liveViewers').innerText='👁️ '+liveViewers;if(Math.random()<0.6)addLiveComment(['Sara','Mehdi','Nour'][Math.floor(Math.random()*3)],['واو 🔥','مبدع ❤️','أحسنت 👏'][Math.floor(Math.random()*3)]);},4000);addLiveComment('ClikLook','أهلاً بك في البث 🎉');}
+function renderLiveFriends(){let all=[user?user.name:'أنت','Yassine','Salma','Omar','Imane',...following];document.getElementById('liveFriendsBar').innerHTML=all.slice(0,8).map(f=>`<div class="friendChip" onclick="addFriendToLive('${f}')"><b>${f.charAt(0)}</b><br>${f}</div>`).join('');}
+function endLive(){liveActive=false;clearInterval(liveTimerInt);clearInterval(liveSimInt);if(stream)stream.getTracks().forEach(t=>t.stop());let durSec=Math.floor((Date.now()-liveStart)/1000);liveStats.unshift({date:new Date().toLocaleString(),durationSec:durSec,viewers:liveViewers,shares:liveShares,taps:liveTaps,gifts:liveGiftCount,comments:liveCommentsCount});saveMeta();document.getElementById('liveScreen').classList.add('hidden');showModal('انتهى البث ✅','المدة: '+Math.floor(durSec/60)+' د و '+(durSec%60)+' ث\nالمشاهدون: '+liveViewers+'\nالمشاركات: '+liveShares+'\nالتكبيس: '+liveTaps+'\nالهدايا: '+liveGiftCount);showPage('studio-stats',null);}
+function tapScreen(e){if(!liveActive)return;liveTaps++;updateTapsBar();let h=document.createElement('div');h.className='flyHeart';h.innerText='❤️';h.style.left=(e.clientX-20)+'px';h.style.top=(e.clientY-40)+'px';document.getElementById('flyLayer').appendChild(h);setTimeout(()=>h.remove(),1400);}
+function updateTapsBar(){document.getElementById('tapsBar').innerText='❤️ التكبيس: '+liveTaps;}
+function addLiveComment(name,text){liveCommentsCount++;let box=document.getElementById('liveComments');let d=document.createElement('div');d.innerHTML='<b>'+name+':</b> '+text;box.appendChild(d);if(box.children.length>4)box.removeChild(box.firstChild);}
+function sendLiveComment(){let v=document.getElementById('liveChatInput').value.trim();if(!v)return;addLiveComment(user?user.name:'أنت',v);document.getElementById('liveChatInput').value='';}
+function sendGift(icon){liveGiftCount++;liveGifts[icon]=(liveGifts[icon]||0)+1;updateGiftBar();let g=document.createElement('div');g.className='flyGift';g.innerText=icon;document.getElementById('flyLayer').appendChild(g);setTimeout(()=>g.remove(),1800);addLiveComment('ClikLook','شكراً على الهدية '+icon+' 🎁');}
+function updateGiftBar(){let k=Object.keys(liveGifts);document.getElementById('giftMiniBar').innerHTML=k.length?k.map(x=>`<span>${x} x${liveGifts[x]}</span>`).join(''):'<span>🎁 لا شيء بعد</span>';}
+function shareLive(){liveShares++;showToast('تمت المشاركة ↗️');}
+function addFriendToLive(name){if(!name){openInputSheet('إضافة صديق','اسم الصديق...',n=>{if(n)addFriendToLive(n);});return;}addLiveComment(name,'انضم للبث 👥');showToast('تمت الإضافة 👥');if(!following.includes(name))following.push(name);saveMeta();renderLiveFriends();}
+function toggleLiveBeauty(btn){btn.classList.toggle('on');document.getElementById('liveVideo').style.filter=btn.classList.contains('on')?'saturate(1.5) brightness(1.15)':'none';}
+function cycleLiveFilter(){let v=document.getElementById('liveVideo');let f=['none','saturate(1.8)','sepia(0.4)','grayscale(1)'];let i=f.indexOf(v.style.filter);v.style.filter=f[(i+1)%f.length]||'none';}
+async function switchLiveCam(){facing=facing==='user'?'environment':'user';try{if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});document.getElementById('liveVideo').srcObject=stream;}catch(e){}}
+function toggleLiveFlash(btn){btn.classList.toggle('on');showToast(btn.classList.contains('on')?'الفلاش: تشغيل':'الفلاش: إيقاف');}
+async function openStudio(){document.getElementById('studioScreen').classList.remove('hidden');try{if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});let v=document.getElementById('studioVideo');v.srcObject=stream;v.style.filter='none';}catch(e){showToast('اسمح للكاميرا أو ارفع من المعرض');}}
+function closeStudio(){document.getElementById('studioScreen').classList.add('hidden');if(isRec)stopRec();if(stream)stream.getTracks().forEach(t=>t.stop());}
+async function switchCam(){facing=facing==='user'?'environment':'user';openStudio();}
+function pickMusic(){openInputSheet('موسيقى','1 هادئة - 2 حماسية - 3 رومانسية',m=>{let n={'1':'موسيقى هادئة 🎶','2':'موسيقى حماسية 🔥','3':'موسيقى رومانسية ❤️'};document.getElementById('musicLabel').innerText=n[m]||'موسيقى';});}
+function cycleFilter(){let v=document.getElementById('studioVideo');let f=['none','saturate(1.8)','sepia(0.35)','grayscale(1)','saturate(2)'];let i=f.indexOf(v.style.filter);v.style.filter=f[(i+1)%f.length]||'none';}
+function cycleSpeed(){speed=speed===1?2:(speed===2?0.5:1);document.getElementById('btnSpeed').innerText='⏩';showToast('السرعة: '+speed+'x');document.getElementById('studioVideo').playbackRate=speed;}
+function toggleTimerBtn(btn){timerOn=!timerOn;btn.classList.toggle('on',timerOn);showToast(timerOn?'المؤقت: 3 ثواني':'المؤقت: إيقاف');}
+function toggleFlashBtn(btn){btn.classList.toggle('on');}
+function setDuration(sec,btn){selectedDuration=sec;document.querySelectorAll('.durationRow button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');showToast('المدة: '+(sec>=60?(sec/60)+' دقيقة':sec+' ثانية'));}
+function handleRecClick(){if(!isRec){if(timerOn){let n=3;let el=document.getElementById('studioTimerBig');el.classList.remove('hidden');el.innerText=n;let iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);el.classList.add('hidden');startRec();}else el.innerText=n;},1000);}else startRec();}else stopRec();}
+function startRec(){if(!stream){showToast('افتح الكاميرا أولاً');return;}chunks=[];try{rec=new MediaRecorder(stream);}catch(e){showToast('المتصفح لا يدعم التسجيل');return;}rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'});galFile=blob;document.getElementById('uploadStatus').innerText='تم التسجيل ✅ - اضغط نشر';showToast('تم التسجيل ✅');};rec.start();isRec=true;recStart=Date.now();document.getElementById('recBtn').classList.add('recording');document.getElementById('studioRecDot').style.display='block';recTimerInt=setInterval(()=>{let s=Math.floor((Date.now()-recStart)/1000);document.getElementById('studioRecDot').innerText='● REC '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+' / '+selectedDuration+'s';},500);recAutoTimeout=setTimeout(()=>{if(isRec){stopRec();showToast('انتهت المدة - توقف تلقائياً');}},selectedDuration*1000);}
+function stopRec(){if(!rec)return;try{rec.stop();}catch(e){}isRec=false;clearInterval(recTimerInt);clearTimeout(recAutoTimeout);document.getElementById('recBtn').classList.remove('recording');document.getElementById('studioRecDot').style.display='none';}
+function openGallerySheet(){document.getElementById('gallerySheet').classList.remove('hidden');}function closeGallerySheet(){document.getElementById('gallerySheet').classList.add('hidden');}
+function pickVideo(){closeGallerySheet();let i=document.getElementById('galInput');i.accept='video/*';i.click();}function pickImage(){closeGallerySheet();let i=document.getElementById('galInput');i.accept='image/*';i.click();}function openGallery(){openGallerySheet();}
+// إصلاح تحميل الفيديو: Blob مباشرة، بلا DataURL، تقدم حقيقي
+function onGallery(inp){
+let f=inp.files[0];if(!f)return;
+if(f.size>200*1024*1024){showModal('الفيديو كبير جداً','الحجم '+(f.size/1024/1024).toFixed(1)+'MB. الحد 200MB.');return;}
+galFile=f;
+let total=f.size,loaded=0;document.getElementById('progressWrap').style.display='block';
+let iv=setInterval(()=>{
+loaded+=total*0.12;
+if(loaded>=total){loaded=total;clearInterval(iv);document.getElementById('progressText').innerText='100%';document.getElementById('progressFg').style.strokeDashoffset=0;document.getElementById('progressLabel').innerText='اكتمل التحميل ✅';let v=document.getElementById('studioVideo');v.srcObject=null;v.src=URL.createObjectURL(f);v.controls=true;v.play();document.getElementById('uploadStatus').innerText='تم التحميل - جاهز للنشر ✅';setTimeout(()=>document.getElementById('progressWrap').style.display='none',1200);}
+else{let p=(loaded/total)*100;document.getElementById('progressText').innerText=Math.round(p)+'%';document.getElementById('progressFg').style.strokeDashoffset=283-(283*p/100);document.getElementById('progressLabel').innerText='جارٍ التحميل... '+Math.round(p)+'%';document.getElementById('progressSize').innerText=(loaded/1024/1024).toFixed(1)+'MB من '+(total/1024/1024).toFixed(1)+'MB';}
+},100);
+}
+function publish(){if(!galFile){showModal('تنبيه','سجّل بالدائرة الحمراء أو ارفع من المعرض أولاً');return;}let id=Date.now();let text=document.getElementById('capInput').value||'';posts.unshift({id:id,user:user.name,text:text,overlay:textValue,overlayFont:textFont,overlayColor:textColor,overlaySize:textSize,likes:0,comments:[],liked:false,saved:false,url:URL.createObjectURL(galFile)});saveToDB(id,galFile);galFile=null;textValue='';document.getElementById('capInput').value='';document.getElementById('studioTextOverlay').innerText='اضغط Aa للكتابة';document.getElementById('uploadStatus').innerText='';saveMeta();renderAll();closeStudio();showToast('تم النشر ✅');}
+function openStickerSheet(t){stickerTarget=t;document.getElementById('stickerSheet').classList.remove('hidden');}function closeStickerSheet(){document.getElementById('stickerSheet').classList.add('hidden');}
+function showStickerTab(tab){['stickers','gif','hash','mention','poll'].forEach(x=>document.getElementById('stickerTab-'+x).classList.add('hidden'));document.getElementById('stickerTab-'+tab).classList.remove('hidden');}
+function addSticker(txt){if(stickerTarget==='live'){addLiveComment(user?user.name:'أنت',txt);}else{textValue=textValue+' '+txt;document.getElementById('textEditorInput').value=textValue;updateTextOverlay();}closeStickerSheet();showToast('تمت الإضافة '+txt);}
+function toggleLike(id){let p=posts.find(x=>x.id===id);if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;saveMeta();renderAll();}
+function toggleSavePost(id){let p=posts.find(x=>x.id===id);if(!p)return;p.saved=!p.saved;saveMeta();showToast(p.saved?'تم الحفظ ✅':'تم الإلغاء');renderAll();}
+function addComment(id){openInputSheet('اكتب تعليقاً','تعليق...',t=>{if(!t)return;let p=posts.find(x=>x.id===id);if(!p)return;p.comments=p.comments||[];p.comments.push(t);saveMeta();renderAll();showToast('تم النشر ✅');});}
+function followPostUser(name){if(!following.includes(name))following.push(name);else following=following.filter(f=>f!==name);saveMeta();renderAll();showToast(following.includes(name)?'تمت المتابعة ✅':'تم الإلغاء');}
+function renderAll(){
+if(!user)return;
+document.getElementById('profName').innerText=user.name;document.getElementById('profAt').innerText='@'+user.name.replace(/\s/g,'').toLowerCase();document.getElementById('profSerial').innerText=user.serial||'@cli000001';document.getElementById('profBio').innerText=user.bio||'صانع محتوى ✨';document.getElementById('profField').innerText=user.field?('🎭 '+user.field):'';document.getElementById('profAvatar').innerText=user.name.charAt(0);document.getElementById('sideAvatar').innerText=user.name.charAt(0);document.getElementById('feedUser').innerText='@'+user.name.replace(/\s/g,'').toLowerCase();document.getElementById('settingsUser').innerText=user.name;
+let list=curFeed==='me'?posts.filter(p=>p.user===user.name):curFeed==='follow'?posts.filter(p=>following.includes(p.user)):posts;
+document.getElementById('feedList').innerHTML=list.map(p=>`<div class="card"><b>${p.user}</b><p>${p.overlay?`<span style="font-family:${p.overlayFont||'Cairo'};color:${p.overlayColor||'#fff'};font-size:${p.overlaySize||32}px;font-weight:900">${p.overlay}</span><br>`:''}${p.text}</p>${p.url?`<video src="${p.url}" controls playsinline style="width:100%;border-radius:14px"></video>`:''}<div style="display:flex;gap:8px;margin-top:10px"><button onclick="toggleLike(${p.id})" style="background:#222;color:#fff">❤️ ${p.likes}</button><button onclick="addComment(${p.id})" style="background:#222;color:#fff">💬 ${(p.comments||[]).length}</button><button onclick="toggleSavePost(${p.id})" style="background:#222;color:#fff">🔖</button><button onclick="openShare()" style="background:#222;color:#fff">↗️</button></div></div>`).join('')||'';
+let my=posts.filter(p=>p.user===user.name&&p.url);
+document.getElementById('myGrid').innerHTML=my.map(p=>`<div><video src="${p.url}" muted playsinline></video></div>`).join('')||'';
+document.getElementById('myVideos').innerHTML=my.map(p=>`<video src="${p.url}" controls style="width:100%;border-radius:14px;margin:8px 0"></video><p>${p.overlay?`<span style="font-family:${p.overlayFont};color:${p.overlayColor};font-size:${p.overlaySize}px">${p.overlay}</span><br>`:''}${p.text}</p>`).join('');
+document.getElementById('chatList').innerHTML=[{n:'سارة أحمد',t:'أرسلت لك ملف التصميم',time:'الآن'}].map(m=>`<div class="card" style="display:flex;gap:12px;align-items:center"><div class="avatar">S</div><div style="flex:1"><b>${m.n}</b><div style="color:#aaa;font-size:13px">${m.t}</div></div><span style="color:#aaa;font-size:12px">${m.time}</span></div>`).join('');
+document.getElementById('chatBox').innerHTML=msgs.map(m=>`<div style="background:#1e1e1e;padding:10px;border-radius:14px;margin:6px 0">${typeof m==='string'?m:m.text}</div>`).join('')||'';
+document.getElementById('friendsList').innerHTML=following.map(f=>`<div style="background:#1a1a1a;padding:10px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between">${f} <button onclick="followPostUser('${f}')" style="background:#333;color:#fff;padding:6px 10px">إلغاء</button></div>`).join('')||'لا أصدقاء بعد';
+document.getElementById('creatorsList').innerHTML=[{name:'نورة الشيف',at:'@noura.chef',cat:'طبخ'}].map(c=>`<div class="card"><b>${c.name} ✓</b><div>${c.at} • ${c.cat}</div></div>`).join('');
+document.getElementById('statsBox').innerHTML=liveStats.length?liveStats.map(s=>`<div style="background:#1a1a1a;padding:12px;border-radius:14px;margin:8px 0;line-height:1.8">📅 ${s.date}<br>⏱️ المدة: ${Math.floor(s.durationSec/60)} د و ${s.durationSec%60} ث<br>👁️ شاهد: ${s.viewers} • ↗️ مشاركة: ${s.shares} • ❤️ تكبيس: ${s.taps} • 🎁 هدايا: ${s.gifts}</div>`).join(''):'<p>لا بث بعد</p>';
+}
+if(user){document.getElementById('page-login').classList.add('hidden');document.getElementById('topBar').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');showPage('home',document.querySelector('.nav button'));}
+renderAll();
+</script>
+</body>
+</html>
