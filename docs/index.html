@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="notranslate" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="google" content="notranslate">
+<meta name="robots" content="notranslate">
+<title>ClikLook - Plateforme Globale</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07070f;
+    --card: #12121f;
+    --card-2: #1a1a2e;
+    --accent: #a855f7;
+    --accent-2: #7c3aed;
+    --green: #00e676;
+    --red: #fe2c55;
+    --gold: #FFD700;
+    --text: #ffffff;
+    --muted: #8a8a9e;
+    --border: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; font-family: 'Cairo', Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 86px; font-size: 13px; overflow-x: hidden; }
+  .hidden { display: none !important; }
+  button { cursor: pointer; border: none; border-radius: 14px; padding: 12px 16px; font-weight: 700; transition: transform 0.15s, opacity 0.15s; }
+  button:active { transform: scale(0.96); }
+  input, select, textarea { width: 100%; padding: 13px; border-radius: 14px; border: 1px solid #2a2a3d; background: #141423; color: #fff; margin: 6px 0; outline: none; font-size: 13px; }
+  input:focus, select:focus { border-color: var(--accent); }
+
+  /* Icons */
+  .icon-btn { background: rgba(255,255,255,0.08); color: #fff; width: 42px; height: 42px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .icon-btn-dark { background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); color: #fff; width: 42px; height: 42px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.15); }
+
+  /* Top Bar */
+  .top { position: sticky; top: 0; background: rgba(7,7,15,0.88); backdrop-filter: blur(12px); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; z-index: 20; border-bottom: 1px solid var(--border); }
+  .brand-logo { font-size: 20px; font-weight: 900; background: linear-gradient(90deg, #fff, #a855f7, #00e676); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .top-actions { display: flex; gap: 8px; align-items: center; }
+  .live-badge-btn { background: rgba(254,44,85,0.18); border: 1px solid rgba(254,44,85,0.4); color: #fff; padding: 6px 12px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
+  .live-dot { width: 8px; height: 8px; background: var(--red); border-radius: 50%; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.2); } }
+
+  /* Bottom Nav */
+  .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12,12,24,0.95); backdrop-filter: blur(14px); display: flex; justify-content: space-around; align-items: center; padding: 8px 4px 12px; z-index: 30; border-top: 1px solid var(--border); }
+  .nav button { background: none !important; color: var(--muted) !important; font-size: 11px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .nav button.active { color: var(--green) !important; }
+  .nav button b { font-size: 20px; }
+  .plus { width: 54px !important; height: 54px !important; border-radius: 50% !important; background: linear-gradient(135deg, var(--green), #00b8d4) !important; color: #000 !important; margin-top: -26px !important; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 6px 20px rgba(0,230,118,0.35); border: 4px solid var(--bg) !important; font-size: 26px !important; }
+
+  /* Profile Design */
+  .prof-header { background: linear-gradient(180deg,#2e1065,#07070f 80%); padding: 20px 16px; border-radius: 0 0 32px 32px; text-align: center; }
+  .prof-top-icons { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .avatar-ring { width: 102px; height: 102px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--green)); padding: 3px; display: flex; align-items: center; justify-content: center; margin: 0 auto; cursor: pointer; }
+  .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #000; }
+  .uid-badge { display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 10px; font-family: monospace; font-size: 12px; color: var(--gold); margin-top: 8px; }
+  .stats-row { display: flex; justify-content: center; gap: 24px; margin-top: 18px; }
+  .stat-item { text-align: center; }
+  .stat-item b { display: block; font-size: 17px; }
+  .stat-item span { font-size: 12px; color: var(--muted); }
+
+  /* Profile Tabs */
+  .prof-feed-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 16px; margin-top: 10px; }
+  .prof-feed-tab { flex: 1; padding: 12px; text-align: center; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+  .prof-feed-tab.active { color: #fff; border-bottom-color: var(--green); }
+
+  /* Feed UI */
+  .feed-tabs { display: flex; justify-content: center; gap: 20px; padding: 12px; position: sticky; top: 62px; background: rgba(7,7,15,0.85); backdrop-filter: blur(10px); z-index: 15; }
+  .feed-tab { font-weight: 700; color: var(--muted); font-size: 14px; cursor: pointer; padding-bottom: 4px; }
+  .feed-tab.active { color: #fff; border-bottom: 2px solid var(--green); }
+
+  .feed-card { position: relative; height: calc(100vh - 150px); background: #000; border-radius: 20px; margin: 0 10px 16px; overflow: hidden; border: 1px solid var(--border); }
+  .feed-card video { width: 100%; height: 100%; object-fit: cover; }
+  .side-actions { position: absolute; right: 14px; bottom: 80px; display: flex; flex-direction: column; gap: 16px; align-items: center; z-index: 5; }
+  .act-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .act-btn { width: 46px; height: 46px; border-radius: 50%; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); color: #fff; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.15); font-size: 20px; }
+  .act-btn.liked { color: var(--red); }
+  .act-btn.saved { color: var(--gold); }
+  .act-btn-wrap small { font-size: 11px; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+  
+  .author-info { position: absolute; left: 16px; right: 70px; bottom: 20px; z-index: 5; text-shadow: 0 2px 6px rgba(0,0,0,0.9); pointer-events: none; }
+  .author-info b { font-size: 16px; display: block; }
+
+  /* Studio & Filters */
+  .studio-screen { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; flex-direction: column; }
+  .studio-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; position: absolute; top: 0; left: 0; right: 0; z-index: 110; }
+  .filter-carousel { display: flex; gap: 10px; overflow-x: auto; padding: 10px 16px; background: #07070f; border-top: 1px solid var(--border); }
+  .filter-item { padding: 8px 16px; border-radius: 20px; background: var(--card-2); font-size: 12px; white-space: nowrap; }
+  .filter-item.active { background: var(--accent); color: #fff; }
+
+  /* Grids & Sheets */
+  .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; }
+  .media-grid-item { aspect-ratio: 9/16; background: #111; position: hidden; position: relative; border-radius: 8px; overflow: hidden; }
+  .media-grid-item img, .media-grid-item video { width: 100%; height: 100%; object-fit: cover; }
+  
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #141428; border-radius: 28px 28px 0 0; padding: 20px; z-index: 200; max-height: 80vh; overflow-y: auto; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal-box { background: var(--card-2); border-radius: 24px; padding: 24px; width: 100%; max-width: 360px; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- Global Containers -->
+<div id="modal" class="modal hidden"><div class="modal-box"><h3>ClikLook</h3><p id="modalMsg"></p><button onclick="closeModal()" style="width:100%;background:var(--accent);color:#fff;margin-top:16px">OK</button></div></div>
+
+<!-- Top Navigation -->
+<div class="top" id="topBar">
+  <button class="icon-btn" onclick="openDrawer()">☰</button>
+  <b class="brand-logo">CLIKLOOK</b>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="openNotifications()">🔔</button>
+    <button class="live-badge-btn" onclick="launchLive()"><span class="live-dot"></span>LIVE</button>
+  </div>
+</div>
+
+<!-- Main Feed View -->
+<div id="view-feed">
+  <div class="feed-tabs">
+    <div class="feed-tab active" onclick="switchFeedTab('following')">أتابع</div>
+    <div class="feed-tab" onclick="switchFeedTab('followers')">متابعون</div>
+    <div class="feed-tab" onclick="switchFeedTab('likes')">إعجابات</div>
+  </div>
+  <div id="feedHolder"></div>
+</div>
+
+<!-- Profile View -->
+<div id="view-profile" class="hidden">
+  <div class="prof-header">
+    <div class="prof-top-icons">
+      <button class="icon-btn" onclick="openBioSettings()">⚙️</button>
+      <button class="icon-btn" onclick="shareProfile()">↗</button>
+    </div>
+    <div class="avatar-ring" onclick="uploadAvatar()">
+      <img id="avatarImg" class="avatar-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23222'/><text x='50%' y='50%' fill='%23666' font-size='40' text-anchor='middle' dy='.3em'>U</text></svg>">
+    </div>
+    <h2 id="profUser" style="margin:10px 0 0;">Utilisateur</h2>
+    <div class="uid-badge" id="profUid">CL00000MAR01</div>
+    <div class="stats-row">
+      <div class="stat-item"><b id="statFollowing">0</b><span>أتابع</span></div>
+      <div class="stat-item"><b id="statFollowers">0</b><span>متابعون</span></div>
+      <div class="stat-item"><b id="statLikes">0</b><span>إعجابات</span></div>
+    </div>
+  </div>
+
+  <div class="prof-feed-tabs">
+    <div class="prof-feed-tab active" onclick="switchProfTab('videos', this)">الفيديوهات</div>
+    <div class="prof-feed-tab" onclick="switchProfTab('saved', this)">المحفوظة</div>
+  </div>
+  <div id="profGrid" class="media-grid"></div>
+</div>
+
+<!-- Studio View -->
+<div id="view-studio" class="studio-screen hidden">
+  <div class="studio-header">
+    <button class="icon-btn-dark" onclick="closeStudio()">✕</button>
+    <span id="filterLabel" style="background:rgba(0,0,0,0.6);padding:6px 12px;border-radius:12px;font-size:12px;">عادي</span>
+  </div>
+  <video id="stVideo" autoplay playsinline muted style="flex:1;width:100%;object-fit:cover;"></video>
+  <div class="filter-carousel">
+    <div class="filter-item active" onclick="applyFilter('none', this)">عادي</div>
+    <div class="filter-item" onclick="applyFilter('sepia(0.6)', this)">عتيق</div>
+    <div class="filter-item" onclick="applyFilter('grayscale(100%)', this)">أسود وأبيض</div>
+    <div class="filter-item" onclick="applyFilter('saturate(2.5)', this)">زاهي</div>
+    <div class="filter-item" onclick="applyFilter('hue-rotate(90deg)', this)">رقمي</div>
+  </div>
+  <div style="padding:20px;display:flex;justify-content:space-around;align-items:center;background:#07070f;">
+    <button class="icon-btn" onclick="openGallery()">🖼️</button>
+    <button id="recBtn" onclick="toggleRecord()" style="width:68px;height:68px;border-radius:50%;background:var(--red);border:6px solid rgba(255,255,255,0.3);"></button>
+    <button class="icon-btn" onclick="launchLive()" style="background:var(--red);">🔴</button>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="nav">
+  <button class="active" onclick="switchNav('feed')"><b>🏠</b><span>الرئيسية</span></button>
+  <button onclick="switchNav('studio')" class="plus">+</button>
+  <button onclick="switchNav('profile')"><b>👤</b><span>الملف الشخصي</span></button>
+</div>
+
+<script>
+// State Management
+let userUid = "CL00000MAR01";
+let currentFilter = "none";
+let isRecording = false;
+let mediaRecorder;
+let recordedChunks = [];
+let stream;
+
+// UI Switchers
+function switchNav(target) {
+  document.getElementById('view-feed').classList.add('hidden');
+  document.getElementById('view-profile').classList.add('hidden');
+  document.getElementById('view-studio').classList.add('hidden');
+  
+  if(target === 'feed') document.getElementById('view-feed').classList.remove('hidden');
+  if(target === 'profile') document.getElementById('view-profile').classList.remove('hidden');
+}
+
+function switchFeedTab(tab) {
+  document.querySelectorAll('.feed-tab').forEach(el => el.classList.remove('active'));
+  event.target.classList.add('active');
+  // Load respective data based on tab
+}
+
+function switchProfTab(tab, el) {
+  document.querySelectorAll('.prof-feed-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Studio Logic
+function switchNav(target) {
+  if (target === 'studio') {
+    openStudio();
+    return;
+  }
+  document.getElementById('view-feed').classList.add('hidden');
+  document.getElementById('view-profile').classList.add('hidden');
+  if(target === 'feed') document.getElementById('view-feed').classList.remove('hidden');
+  if(target === 'profile') document.getElementById('view-profile').classList.remove('hidden');
+}
+
+async function openStudio() {
+  document.getElementById('view-studio').classList.remove('hidden');
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video: true, audio: true});
+    document.getElementById('stVideo').srcObject = stream;
+  } catch(e) {
+    console.error("Camera access denied", e);
+  }
+}
+
+function closeStudio() {
+  document.getElementById('view-studio').classList.add('hidden');
+  if(stream) stream.getTracks().forEach(t => t.stop());
+}
+
+function applyFilter(filterCss, el) {
+  document.querySelectorAll('.filter-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('stVideo').style.filter = filterCss;
+  document.getElementById('filterLabel').innerText = el.innerText;
+}
+
+function toggleRecord() {
+  const btn = document.getElementById('recBtn');
+  if (!isRecording) {
+    recordedChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = e => { if(e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.onstop = saveRecording;
+    mediaRecorder.start();
+    isRecording = true;
+    btn.style.borderRadius = "20px";
+  } else {
+    mediaRecorder.stop();
+    isRecording = false;
+    btn.style.borderRadius = "50%";
+  }
+}
+
+function saveRecording() {
+  const blob = new Blob(recordedChunks, {type: 'video/webm'});
+  const url = URL.createObjectURL(blob);
+  alert("تم حفظ الفيديو جاهز للنشر!");
+}
+
+function launchLive() {
+  showModal("LIVE", "تم تفعيل وضع البث المباشر العالمي");
+}
+
+function showModal(title, msg) {
+  document.getElementById('modalMsg').innerText = msg;
+  document.getElementById('modal').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.add('hidden');
+}
+
+function openDrawer() { alert("القائمة الجانبية"); }
+function openNotifications() { alert("الإشعارات"); }
+function uploadAvatar() { alert("تغيير الصورة"); }
+function openBioSettings() { alert("إعدادات الحساب"); }
+function shareProfile() { alert("مشاركة الحساب"); }
+function openGallery() { alert("فتح المعرض"); }
+
+// Init display
+document.getElementById('profUid').innerText = userUid;
+</script>
+</body>
+</html>
 
