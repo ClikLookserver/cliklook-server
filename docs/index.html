@@ -1,1 +1,252 @@
 
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="notranslate" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>ClikLOOK Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+  html, body { margin: 0; background: #000000; color: #fff; font-size: 14px; min-height: 100vh; padding-bottom: 90px; }
+  .hidden { display: none !important; }
+  button { cursor: pointer; border: none; border-radius: 16px; padding: 14px 20px; font-weight: 700; transition: transform 0.2s, background 0.2s; }
+  button:active { transform: scale(0.98); }
+  input, select { width: 100%; padding: 14px; border-radius: 16px; border: 2px solid #222; background: #000000; color: #fff; margin: 8px 0; outline: none; font-size: 14px; }
+  
+  .top { position: sticky; top: 0; background: #000000; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 20; border-bottom: 2px solid #1a1a1a; }
+  .logo { font-size: 20px; font-weight: 800; }
+  .logo .clik { color: #ffffff; }
+  .logo .look { color: #00e676; }
+  
+  .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #000000; display: flex; justify-content: space-around; padding: 10px 4px; z-index: 30; border-top: 2px solid #1a1a1a; }
+  .nav button { background: none !important; color: #8a8a9e !important; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .nav button.active { color: #00e676 !important; }
+  .nav b { font-size: 24px; }
+  .plus { width: 68px !important; height: 68px !important; border-radius: 50% !important; background: #00e676 !important; color: #000 !important; font-size: 40px !important; line-height: 1 !important; margin-top: -34px !important; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 0 20px rgba(0, 230, 118, 0.4); }
+
+  .card { background: #000000; border: 2px solid #1a1a1a; border-radius: 24px; padding: 20px; margin: 14px; }
+  .feed-container { display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 10px; }
+  .feed-card { width: 100%; max-width: 480px; background: #050505; border: 2px solid #1a1a1a; border-radius: 20px; overflow: hidden; position: relative; }
+  .feed-media { width: 100%; max-height: 75vh; object-fit: contain; background: #000; display: block; }
+  
+  .side-actions { position: absolute; right: 14px; bottom: 80px; display: flex; flex-direction: column; gap: 14px; align-items: center; z-index: 10; }
+  .side-actions button { width: 52px; height: 52px; border-radius: 50%; background: rgba(0,0,0,0.7) !important; color: #fff !important; font-size: 28px !important; padding: 0 !important; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+  .side-actions span { font-size: 12px; font-weight: bold; color: #ccc; margin-top: -8px; margin-bottom: 4px; }
+
+  .post-info { padding: 14px; background: #050505; border-top: 1px solid #111; }
+  .post-info b { font-size: 16px; color: #fff; }
+  .post-info p { margin: 4px 0 0; color: #888; font-size: 12px; }
+
+  .full-screen { position: fixed; inset: 0; background: #000000; z-index: 100; overflow-y: auto; padding: 20px; }
+  .prog-wrapper { background: #050505; border: 2px solid #00e676; border-radius: 20px; padding: 16px; margin: 20px 0; text-align: center; }
+  .prog-bar { width: 100%; height: 10px; background: #111; border-radius: 5px; overflow: hidden; margin: 10px 0; }
+  .prog-fill { height: 100%; background: #00e676; width: 0%; transition: width 0.3s; }
+
+  .audio-select { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .audio-option { padding: 12px; border: 1px solid #222; border-radius: 12px; background: #0a0a0a; text-align: left; cursor: pointer; transition: border 0.2s; }
+  .audio-option.active { border-color: #00e676; background: #05150a; }
+  .audio-option b { display: block; color: #fff; }
+  .audio-option span { font-size: 11px; color: #888; }
+</style>
+</head>
+<body class="notranslate" translate="no">
+
+<div class="top">
+  <div class="logo"><span class="clik">Clik</span><span class="look">LOOK</span></div>
+  <button onclick="openStudio()" style="background:#00e676;color:#000;padding:8px 18px;font-size:14px;border-radius:20px;">+ نشر كبسول</button>
+</div>
+
+<div id="feedWrapper" class="feed-container"></div>
+
+<div class="nav">
+  <button class="active" onclick="showPage('home')"><b>🏠</b><span>الرئيسية</span></button>
+  <button onclick="showPage('explore')"><b>🔍</b><span>اكتشف</span></button>
+  <button class="plus" onclick="openStudio()">+</button>
+  <button onclick="showPage('saved')"><b>🔖</b><span>المحفوظات</span></button>
+  <button onclick="showPage('profile')"><b>👤</b><span>الحساب</span></button>
+</div>
+
+<div id="studioModal" class="full-screen hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <h2>إنشاء كبسول احترافي</h2>
+    <button onclick="closeStudio()" style="background:#222;color:#fff;">إغلاق</button>
+  </div>
+
+  <input type="text" id="postTitle" placeholder="عنوان العمل الفني...">
+  
+  <div style="margin:20px 0;">
+    <p>اختر الحالة العاطفية والموسيقى التصويرية:</p>
+    <div class="audio-select">
+      <div class="audio-option active" onclick="selectAudio(this, 'ROMANTIC', 'بيانو رومانسي هادئ')">
+        <b>رومانسي (Romantic)</b>
+        <span>موسيقى دافئة وعاطفية</span>
+      </div>
+      <div class="audio-option" onclick="selectAudio(this, 'SAD', 'وتريات حزينة')">
+        <b>حزين (Melancholic)</b>
+        <span>نغمات عميقة ومؤثرة</span>
+      </div>
+      <div class="audio-option" onclick="selectAudio(this, 'CALM', 'أجواء هادئة')">
+        <b>هادئ (Ambient)</b>
+        <span>استرخاء وصفاء ذهني</span>
+      </div>
+      <div class="audio-option" onclick="selectAudio(this, 'PASSION', 'إيقاع عاطفي')">
+        <b>شغف (Passion)</b>
+        <span>طاقة عاطفية متصاعدة</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:20px 0;">
+    <button onclick="document.getElementById('mediaInput').click()" style="width:100%;border:2px dashed #00e676;background:transparent;color:#00e676;">
+      📁 اختر الفيديو أو الصورة
+    </button>
+    <input type="file" id="mediaInput" accept="video/*,image/*" class="hidden" onchange="handleMediaSelect(this)">
+  </div>
+
+  <div id="uploadProgress" class="prog-wrapper hidden">
+    <b id="progText">جاري التحقق والمعالجة...</b>
+    <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+  </div>
+
+  <button id="publishBtn" onclick="publishPost()" style="width:100%;background:#00e676;color:#000;font-size:16px;margin-top:20px;" disabled>نشر العمل</button>
+</div>
+
+<script>
+document.documentElement.setAttribute('translate', 'no');
+
+let selectedAudio = { id: 'ROMANTIC', name: 'بيانو رومانسي هادئ' };
+let selectedFile = null;
+let posts = JSON.parse(localStorage.getItem('cliklook_posts')) || [];
+
+function selectAudio(el, id, name) {
+  document.querySelectorAll('.audio-option').forEach(opt => opt.classList.remove('active'));
+  el.classList.add('active');
+  selectedAudio = { id, name };
+}
+
+function openStudio() { document.getElementById('studioModal').classList.remove('hidden'); }
+function closeStudio() { document.getElementById('studioModal').classList.add('hidden'); }
+
+function handleMediaSelect(input) {
+  const file = input.files[0];
+  if (!file) return;
+
+  if (file.size > 300 * 1024 * 1024) {
+    alert("حجم الملف يتجاوز الحد المسموح للأداء العالي.");
+    return;
+  }
+
+  selectedFile = file;
+  document.getElementById('publishBtn').disabled = false;
+  document.getElementById('publishBtn').innerText = "نشر العمل (" + (file.size / (1024*1024)).toFixed(1) + " MB)";
+}
+
+function publishPost() {
+  const titleInput = document.getElementById('postTitle');
+  if (!titleInput.value.trim()) {
+    alert("الرجاء إضافة عنوان للعمل الفني.");
+    return;
+  }
+
+  const progBox = document.getElementById('uploadProgress');
+  const progFill = document.getElementById('progFill');
+  const progText = document.getElementById('progText');
+  progBox.classList.remove('hidden');
+
+  let progress = 0;
+  progFill.style.width = "0%";
+
+  const interval = setInterval(() => {
+    progress += 10;
+    if (progress > 90) clearInterval(interval);
+    progFill.style.width = progress + "%";
+    progText.innerText = "جاري الرفع والمعالجة السحابية... " + progress + "%";
+  }, 200);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    progFill.style.width = "100%";
+    progText.innerText = "تمت المعالجة بنجاح!";
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const newPost = {
+        id: Date.now(),
+        title: titleInput.value,
+        audio: selectedAudio.name,
+        audioTag: selectedAudio.id,
+        src: e.target.result,
+        isVideo: selectedFile.type.includes('video'),
+        likes: 0,
+        saves: 0
+      };
+
+      posts.unshift(newPost);
+      localStorage.setItem('cliklook_posts', JSON.stringify(posts));
+
+      titleInput.value = '';
+      selectedFile = null;
+      document.getElementById('publishBtn').disabled = true;
+      progBox.classList.add('hidden');
+      closeStudio();
+      renderFeed();
+    };
+    reader.readAsDataURL(selectedFile);
+  }, 2200);
+}
+
+function toggleLike(id) {
+  const post = posts.find(p => p.id === id);
+  if (post) {
+    post.likes += 1;
+    localStorage.setItem('cliklook_posts', JSON.stringify(posts));
+    renderFeed();
+  }
+}
+
+function toggleSave(id) {
+  const post = posts.find(p => p.id === id);
+  if (post) {
+    post.saves += 1;
+    localStorage.setItem('cliklook_posts', JSON.stringify(posts));
+    renderFeed();
+  }
+}
+
+function renderFeed() {
+  const container = document.getElementById('feedWrapper');
+  if (posts.length === 0) {
+    container.innerHTML = `<div class="card" style="text-align:center;"><h3>لا توجد كبسولات حالياً</h3><p>كن أول من يشارك عملاً فنياً!</p></div>`;
+    return;
+  }
+
+  container.innerHTML = posts.map(post => {
+    const mediaHtml = post.isVideo 
+      ? `<video class="feed-media" src="${post.src}" controls playsinline preload="metadata"></video>`
+      : `<img class="feed-media" src="${post.src}" alt="${post.title}">`;
+
+    return `
+      <div class="feed-card">
+        ${mediaHtml}
+        <div class="side-actions">
+          <button onclick="toggleLike(${post.id})">♥</button>
+          <span>${post.likes}</span>
+          <button onclick="toggleSave(${post.id})">🔖</button>
+          <span>${post.saves}</span>
+          <button onclick="alert('الموسيقى المختارة: ${post.audio}')">🎵</button>
+        </div>
+        <div class="post-info">
+          <b>${post.title}</b>
+          <p>المؤثرات الصوتية: ${post.audio}</p>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+renderFeed();
+</script>
+</body>
+</html>
