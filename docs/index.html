@@ -8,9 +8,11 @@
 <title>ClikLook</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0a12;color:#fff;font-family:Arial,sans-serif}
-.screen{display:none;min-height:100dvh;padding:16px;padding-bottom:90px}.screen.on{display:block}
+.screen{display:none!important;min-height:100dvh;padding:16px;padding-bottom:90px}
+.screen.on{display:block!important}
+.screen.splash.on{display:flex!important}
 .logo{font-size:46px;font-weight:900;text-align:center;line-height:1}.logo span:last-child{color:#22ff88;text-shadow:0 0 18px #22ff88}
-.splash{height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;padding:20px}
+.splash{height:100dvh;flex-direction:column;justify-content:center;align-items:center;background:#000;padding:20px}
 .splash img{width:230px;height:230px;object-fit:cover;border-radius:30px;box-shadow:0 0 40px #22ff88;margin-bottom:16px}
 input,select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:none;background:#1a1a2a;color:#fff;font-size:16px}
 .btn{width:100%;padding:15px;background:#22ff88;border:none;border-radius:14px;font-weight:900;font-size:17px;margin-top:10px;color:#000}
@@ -36,8 +38,8 @@ input,select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:none
 </head>
 <body class="notranslate">
 
-<!-- 1 SPLASH -->
-<div id="s-splash" class="screen on splash">
+<!-- 1 SPLASH - 5 SECONDES -->
+<div id="s-splash" class="screen splash on">
 <img src="splash.jpg" onerror="this.style.display='none'">
 <div class="logo"><span>Clik</span><span>Look</span></div>
 <p>Bienvenue sur ClikLook</p>
@@ -47,9 +49,9 @@ input,select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:none
 <!-- 2 INSCRIPTION / CONNEXION -->
 <div id="s-auth" class="screen">
 <div class="logo"><span>Clik</span><span>Look</span></div>
-<div class="langs"><button onclick="setLang('ar')">العربية</button><button onclick="setLang('fr')" class="on">Français</button><button onclick="setLang('en')">English</button><button onclick="setLang('es')">Español</button></div>
+<div class="langs"><button onclick="setLang('ar',this)">العربية</button><button onclick="setLang('fr',this)" class="on">Français</button><button onclick="setLang('en',this)">English</button><button onclick="setLang('es',this)">Español</button></div>
 <h2 data-i="title">Inscription / Connexion</h2>
-<input placeholder="Nom complet"><input placeholder="Email"><input type="password" placeholder="Mot de passe"><input placeholder="Téléphone">
+<input data-ph="name" placeholder="Nom complet"><input data-ph="email" placeholder="Email"><input data-ph="pass" type="password" placeholder="Mot de passe"><input data-ph="phone" placeholder="Téléphone">
 <button class="btn" data-i="enter" onclick="show('s-domain')">Entrer</button>
 <p style="text-align:center;font-size:13px;color:#999" data-i="have">Déjà un compte ? Se connecter</p>
 </div>
@@ -65,7 +67,7 @@ input,select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:none
 <!-- 4 PLATEFORME -->
 <div id="s-main" class="screen">
 <div class="logo" style="font-size:32px"><span>Clik</span><span>Look</span></div>
-<div class="langs"><button onclick="setLang('ar')">العربية</button><button onclick="setLang('fr')" class="on">Français</button><button onclick="setLang('en')">English</button><button onclick="setLang('es')">Español</button></div>
+<div class="langs"><button onclick="setLang('ar',this)">العربية</button><button onclick="setLang('fr',this)" class="on">Français</button><button onclick="setLang('en',this)">English</button><button onclick="setLang('es',this)">Español</button></div>
 <div class="top"><span data-i="follow">Abonner</span><span data-i="circle">Entourage</span><span data-i="world" class="on">Monde</span></div>
 <div class="feed" id="feed">
 <div class="v">
@@ -107,13 +109,21 @@ fr:{title:'Inscription / Connexion',enter:'Entrer',have:'Déjà un compte ? Se c
 en:{title:'Sign Up / Login',enter:'Enter',have:'Already have an account? Login',domain:'Choose your field',continue:'Continue',follow:'Follow',circle:'Circle',world:'World',views:'Views',shares:'Shares',publish:'Publish',home:'Home',friends:'Friends',res:'Resources',profil:'Profile',more:'More data',statsTitle:'Video statistics',likes:'Likes',comments:'Comments',saves:'Saves',watch:'Watch rate',reach:'Reach',countries:'Countries watched'},
 es:{title:'Registro / Iniciar sesión',enter:'Entrar',have:'¿Ya tienes cuenta? Iniciar sesión',domain:'Elige tu campo',continue:'Continuar',follow:'Seguir',circle:'Entorno',world:'Mundo',views:'Vistas',shares:'Compartidos',publish:'Publicar',home:'Inicio',friends:'Amigos',res:'Recursos',profil:'Perfil',more:'Más datos',statsTitle:'Estadísticas del video',likes:'Me gusta',comments:'Comentarios',saves:'Guardados',watch:'Tasa de visualización',reach:'Alcance',countries:'Países que vieron'}
 };
-function setLang(l){document.querySelectorAll('[data-i]').forEach(e=>{if(T[l][e.dataset.i])e.innerText=T[l][e.dataset.i]});document.documentElement.lang=l;localStorage.setItem('clik_lang',l)}
+const PH={ar:{name:'الاسم الكامل',email:'البريد الإلكتروني',pass:'كلمة السر',phone:'الهاتف'},fr:{name:'Nom complet',email:'Email',pass:'Mot de passe',phone:'Téléphone'},en:{name:'Full name',email:'Email',pass:'Password',phone:'Phone'},es:{name:'Nombre completo',email:'Correo',pass:'Contraseña',phone:'Teléfono'}};
+function setLang(l,btn){
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  document.querySelectorAll('[data-i]').forEach(e=>{if(T[l][e.dataset.i]) e.innerText=T[l][e.dataset.i]});
+  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=PH[l][e.dataset.ph]});
+  document.documentElement.lang=l; localStorage.setItem('clik_lang',l);
+}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
 function pick(b){document.querySelectorAll('.domains button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 function pub(){const f=document.getElementById('up').files[0];if(!f){document.getElementById('msg').innerText='Choisis une vidéo';return}const u=URL.createObjectURL(f);const c=document.querySelector('.v').cloneNode(true);c.querySelector('video').src=u;document.getElementById('feed').prepend(c);document.getElementById('msg').innerText='Publiée ✅ - Fixée en haut'}
 function openStats(){document.getElementById('statsModal').classList.add('on')}
 function closeStats(){document.getElementById('statsModal').classList.remove('on')}
-setTimeout(()=>{if(document.getElementById('s-splash').classList.contains('on'))show('s-auth')},2500);
+// SPLASH 5 SECONDES
+setTimeout(()=>{if(document.getElementById('s-splash').classList.contains('on')) show('s-auth')},5000);
 </script>
 </body>
 </html>
